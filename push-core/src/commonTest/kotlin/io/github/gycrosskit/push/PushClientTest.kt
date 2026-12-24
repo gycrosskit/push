@@ -227,4 +227,89 @@ class PushClientTest {
         runCurrent()
         assertEquals(listOf(ClickDrop.EXPIRED), losses)
     }
+
+    @Test fun logsIncludeDeliveryContextAndIsolateSecrets() = runTest {
+        val client = client()
+        val lines = mutableListOf<String>()
+        assertNull(client.logger)
+        client.logger = { lines.add(it) }
+        client.start(config)
+        val events = driver.events
+        events.registered("sensitive-rid")
+        events.authorization("denied")
+        val extras = mapOf("phone" to "13800000000", "scheme" to "/video?id=42", "accessToken" to "sensitive-token")
+        events.signal(extras, "hello\nworld")
+        repeat(2) { events.clicked("sensitive-interaction", extras) }
+        client.acknowledge(client.pendingClicks.value.single().clickId)
+        events.failed("sensitive-error")
+        events.failed("JPUSH_INIT_8004")
+        client.stop()
+        assertNull(client.logger)
+        client.logger = { lines.add(it) }
+        assertEquals(StartResult.INVALID_CONFIG, client.start(config.copy(appKey = "")))
+        client.stop()
+        assertNull(client.logger)
+        val text = lines.joinToString()
+        for (event in listOf("start result=ACCEPTED", "registered", "DENIED", "subscribed=false",
+            "queued id=1", "duplicate", "acknowledged id=1", "unknown", "JPUSH_INIT_8004", "stop result=LIMITED")) {
+            assertTrue(event in text, event)
+        }
+        for (field in listOf("appKey=${config.appKey}", "registrationId=sensitive-rid", "phone=13800000000",
+            "scheme=/video?id=42", "body=hello\\nworld")) assertTrue(field in text, field)
+        assertFalse("sensitive-token" in text || "sensitive-error" in text || "sensitive-interaction" in text)
+    }
+
+    @Test fun synchronousAccountSwitchNeverLogsPreviousPayloadToNewSession() = runTest {
+        val client = client()
+        val lines = mutableListOf<String>()
+        client.start(config)
+        fun switchAccount() {
+            client.stop()
+            client.logger = { lines.add(it) }
+            client.start(config)
+        }
+        val dispatcher = UnconfinedTestDispatcher(testScheduler)
+        backgroundScope.launch(dispatcher) {
+            client.state.first { it.registrationId != null }
+            switchAccount()
+        }
+        driver.events.registered("previous-id")
+        backgroundScope.launch(dispatcher) {
+            client.signals.first()
+            switchAccount()
+        }
+        driver.events.signal(emptyMap(), "previous-signal")
+        backgroundScope.launch(dispatcher) {
+            client.pendingClicks.first { it.isNotEmpty() }
+            switchAccount()
+        }
+        client.captureClick("tap", emptyMap(), "previous-click")
+        assertEquals(4, driver.starts)
+        assertTrue(lines.none { "previous-" in it })
+        client.stop()
+    }
+
+    @Test fun coldBodyIsLoggedOnlyAfterStartAndNeverAddedToRoutingFields() = runTest {
+        val client = client()
+        val lines = mutableListOf<String>()
+        client.captureClick("tap", emptyMap(), "cold-body")
+        client.logger = { lines.add(it) }
+        assertTrue(lines.isEmpty())
+        client.start(config)
+        client.start(config)
+        assertEquals(1, lines.count { "cold-body" in it })
+        assertTrue(client.pendingClicks.value.single().extras.isEmpty())
+        client.stop()
+    }
+
+    @Test fun brokenLogSinkDoesNotInterruptExpiryOrStop() = runTest {
+        val client = client()
+        client.logger = { error("log unavailable") }
+        assertEquals(StartResult.ACCEPTED, client.start(config))
+        client.captureClick("one", emptyMap())
+        advanceTimeBy(300_000)
+        runCurrent()
+        assertTrue(client.pendingClicks.value.isEmpty())
+        assertEquals(StopResult.LIMITED, client.stop())
+    }
 }

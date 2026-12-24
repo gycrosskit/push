@@ -23,7 +23,7 @@ final class PushOwner {
                 appKey: config.appKey, channel: config.channel,
                 production: config.production, launchOptions: nil,
                 onRegistration: { events.registered(registrationId: $0) },
-                onSignal: { events.signal(extras: $0) },
+                onSignal: { events.signal(extras: $0, body: $1) },
                 onAuthorization: { events.authorization(status: $0) },
                 onError: { events.failed(reason: $0) }
             )
@@ -31,8 +31,8 @@ final class PushOwner {
             bridge.stop()
         })
         client = PushClient(driver: driver)
-        bridge.onClick = { [weak self] id, fields in
-            self?.client.captureClick(interactionId: id, extras: fields)
+        bridge.onClick = { [weak self] id, fields, body in
+            self?.client.captureClick(interactionId: id, extras: fields, body: body)
         }
     }
 
@@ -80,7 +80,7 @@ func userNotificationCenter(_ center: UNUserNotificationCenter,
 
 - 宿主决定授权时机，调用系统 requestAuthorization，启动后在主线程调用 UIApplication.shared.registerForRemoteNotifications()。授权结果及 App 恢复前台时调用 GYCPushBridge.shared.refreshAuthorization()。宿主自行处理 APNs 注册失败。认证组件与 APNs deviceToken 都不能替代极光 Registration ID。
 - 仅接收远程通知默认点击。Scene 和代理使用同一个系统通知标识及投递时间，交由同一 PushClient 短时去重。关闭通知和自定义操作由宿主处理。前台是否播放声音、展示横幅由宿主决定，在线信号由极光自定义消息的 extras 提供。
-- [极光通知与自定义消息](https://docs.jiguang.cn/jpush/practice/intent_ios) 的扩展位置不同。APNs 根级忽略 aps 与 _j_ 前缀的保留字段，支持平铺字段或嵌套 extras 字典。两处同时出现业务字段时整条拒收，防止目标和校验条件分离。自定义消息只取 userInfo 的 extras 字典，无扩展也发出空信号。扩展值均须为字符串，包含非字符串的载荷整条拒收。宿主校验身份、有效期及目标，空字段不能直接导航。
+- [极光通知与自定义消息](https://docs.jiguang.cn/jpush/practice/intent_ios) 的扩展位置不同。APNs 根级忽略 aps 与 _j_ 前缀的保留字段，支持平铺字段或嵌套 extras 字典。两处同时出现业务字段时整条拒收，防止目标和校验条件分离。自定义消息的 userInfo.content 和通知正文只用于诊断，业务只取自定义消息的 extras 字典，无扩展也发出空信号。扩展值均须为字符串，包含非字符串的载荷整条拒收。宿主校验身份、有效期及目标，空字段不能直接导航。
 - 同一轮注册的首次异步查询和登录通知只转交一次相同的 Registration ID。后续登录改变标识时重新转交。查询失败后仍可通过登录事件恢复。
 - stop 立即撤销两个观察者，隔离旧异步回调并请求极光异步暂停。不能保证服务端解绑成功、清除通知中心记录或停止共用 JCore。重启需保持相同配置，切换应用身份必须重新启动进程。首次初始化前关闭极光提供的 SSID、BSSID、基站和 GPS 采集开关。若共用 JCore，宿主还需在认证组件首次初始化前核对其独立的隐私同意与采集设置。两者应使用相同的应用身份。
 

@@ -13,7 +13,7 @@ func makeClient() -> PushClient {
             appKey: config.appKey, channel: config.channel, production: config.production,
             launchOptions: nil,
             onRegistration: { events.registered(registrationId: $0) },
-            onSignal: { events.signal(extras: $0) },
+            onSignal: { events.signal(extras: $0, body: $1) },
             onAuthorization: { events.authorization(status: $0) },
             onError: { events.failed(reason: $0) }
         )
@@ -21,8 +21,9 @@ func makeClient() -> PushClient {
         bridge.stop()
     })
     let client = PushClient(driver: driver)
-    bridge.onClick = { [weak client] id, fields in
-        client?.captureClick(interactionId: id, extras: fields)
+    client.logger = { line in NSLog("%@", line) }
+    bridge.onClick = { [weak client] id, fields, body in
+        client?.captureClick(interactionId: id, extras: fields, body: body)
     }
     return client
 }

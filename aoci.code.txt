@@ -7,7 +7,7 @@ AGENTS.md[SG7S]: F:约束推送组件中文只读评审及 AOCI 维护流程 | R
 CHANGELOG.md[SV4T]: F:记录初版三端推送、点击可靠性与隐私调整 | R:code:README.md | A:- | S:-
 GycPushNative.podspec[FV8T]: F:声明 iOS 静态 Pod、公开桥头和固定极光依赖 | R:code:ios/Sources/GYCPushBridge.h,code:ios/Sources/GYCPushBridge.m | A:GycPushNative | S:标签随 native 版本，JCore 5.6.0 不能与固定旧版的认证组件共装，解析头为私有
 LICENSE[SG5M]: F:规定 Apache 2.0 授权、再分发和责任边界 | R:- | A:- | S:-
-README.md[SM8T]: F:说明三端原生装配、主线程订阅及宿主业务边界 | R:code:docs/功能与平台差异.md,code:push-core/src/commonMain/kotlin/io/github/gycrosskit/push/PushClient.kt | A:connectAfterConsent | S:同步订阅在线信号后才启动，宿主保存或拒收点击后再确认
+README.md[SM8T]: F:说明三端推送装配、主线程订阅、原文诊断及宿主责任 | R:code:docs/功能与平台差异.md,code:push-core/src/commonMain/kotlin/io/github/gycrosskit/push/PushClient.kt | A:connectAfterConsent | S:启动前同步订阅在线信号，宿主保存或拒收后确认点击。仅同意后安装日志，正文及链接可能含个人信息，宿主控制访问与留存
 build.gradle.kts[FV7T]: F:集中声明 KMP 插件、组件发布坐标和 POM 许可 | R:code:gradle/libs.versions.toml,code:push-core/build.gradle.kts | A:GROUP,VERSION | S:环境变量覆盖默认组名及版本
 gradle.properties[FC4T]: F:配置 Gradle 堆、UTF-8、AndroidX 及 Native 目标忽略策略 | R:code:build.gradle.kts | A:- | S:-
 gradlew[RV5S]: F:定位 Java 和包装器并转发 Unix 构建参数 | R:code:gradle/wrapper/gradle-wrapper.properties | A:GradleWrapperMain | S:-
@@ -19,10 +19,10 @@ release-pack.py[OV7T]: F:从 staging 选取指定版本打包 Maven 归档并复
 settings.gradle.kts[FV6T]: F:注册推送核心项目及统一插件与依赖仓库 | R:code:push-core/build.gradle.kts | A:push-core | S:禁止项目级仓库，定制镜像仅匹配适配版本
 
 ===/Users/guoyang/gycrosskit/push/docs/===
-Android.md[SM7T]: F:说明 Android 配置、隐私同意、极光共存和通知入口 | R:code:push-core/src/androidMain/AndroidManifest.xml | A:AndroidPush.install | S:默认点击回调和目标 Activity 不重复接收同一交互
-iOS.md[SM7T]: F:示例 Swift 装配共享推送桥并接入 APNs 与 Scene | R:code:ios/Sources/GYCPushBridge.h,code:GycPushNative.podspec | A:PushOwner | S:保留系统代理，Scene 与通知响应交由同一客户端去重
-功能与平台差异.md[SM7T]: F:定义跨端状态、缓存、厂商职责和分层验证范围 | R:code:docs/Android.md,code:docs/iOS.md,code:docs/鸿蒙.md | A:- | S:注册标识可能来自缓存，不能证明在线或已经送达
-鸿蒙.md[SM7T]: F:说明鸿蒙 HAR、Want 消费、授权与 KMP 回调转接 | R:code:ohos/push-native/src/main/ets/GycPush.ets | A:PushCallbacks | S:原生入口只消费解析结果，停止时不删除应用共享 Token
+Android.md[SM7T]: F:说明 Android 清单、极光共存、通知点击及压缩排查 | R:code:push-core/src/androidMain/AndroidManifest.xml,code:push-core/src/androidMain/kotlin/io/github/gycrosskit/push/AndroidPush.kt | A:AndroidPush.install,AndroidPush.captureClick | S:宿主显式移除共享 InitProvider 并核对各变体。点击回调和目标 Activity 二选一，正文只供诊断，不关闭字节码校验
+iOS.md[SM7T]: F:演示 Swift 接入共享推送桥、APNs 和 Scene 并分开转交正文与扩展 | R:code:ios/Sources/GYCPushBridge.h,code:GycPushNative.podspec | A:PushOwner | S:宿主保留系统代理，Scene 与代理使用同一客户端去重，正文不参与导航
+功能与平台差异.md[SM7T]: F:界定三端推送状态、可选原文日志、点击缓存与分层验证范围 | R:code:docs/Android.md,code:docs/iOS.md,code:docs/鸿蒙.md | A:- | S:注册标识可能来自缓存，不能证明在线或送达。权限与隐私同意独立验收
+鸿蒙.md[SM7T]: F:说明 HAR 安装、Want 消费、授权和正文及扩展跨语言转接 | R:code:ohos/push-native/src/main/ets/GycPush.ets | A:PushCallbacks | S:只消费点击解析返回值，使用入口毫秒时间，按启动代次隔离回调，停止时保留应用共享 Token
 
 ===/Users/guoyang/gycrosskit/push/gradle/===
 libs.versions.toml[FV6T]: F:统一 Android 插件、Kotlin 多平台和协程依赖版本 | R:code:push-core/build.gradle.kts | A:coroutines-core | S:Kotlin 和协程使用鸿蒙适配版
@@ -32,8 +32,8 @@ native-toolchain.properties[FV5T]: F:记录 Native 编译器版本和苹果及�
 gradle-wrapper.properties[FV6T]: F:指定 Gradle 8.11.1 镜像分发和下载摘要 | R:code:gradlew | A:distributionUrl,distributionSha256Sum | S:-
 
 ===/Users/guoyang/gycrosskit/push/ios/Sources/===
-GYCPushBridge.h[LM8T]: F:公开 iOS 主线程单例、点击入口及 SDK 生命周期回调 | R:code:ios/Sources/GYCPushBridge.m,code:GycPushNative.podspec | A:GYCPushBridge,onClick,captureResponse,registerDeviceToken,refreshAuthorization,stop | S:先设置点击闭包，隐私同意后才启动，通知授权由宿主申请
-GYCPushBridge.m[IM9S]: F:组装极光注册与信号观察、系统授权查询和远程点击转交 | R:code:ios/Sources/GYCPushBridge.h,code:ios/Sources/GYCPushFields.h | A:GYCPushBridge | S:首次固定配置，使用代次隔离旧回调。系统请求标识和投递时间组合为交互标识，停止不撤回已送达通知
+GYCPushBridge.h[LM8T]: F:声明主线程推送单例、携带正文的点击和信号回调及原生生命周期接口 | R:code:ios/Sources/GYCPushBridge.m,code:GycPushNative.podspec | A:GYCPushBridge,onClick,captureResponse,registerDeviceToken,refreshAuthorization,stop | S:Scene 连接前先装点击闭包，经隐私同意后启动，系统授权由宿主申请
+GYCPushBridge.m[IM9S]: F:桥接极光注册和消息观察、系统授权及远程点击，分开转交正文和扩展 | R:code:ios/Sources/GYCPushBridge.h,code:ios/Sources/GYCPushFields.h | A:GYCPushBridge | S:首次固定配置，按代次隔离旧回调。交互标识由系统请求标识及投递时间组合，信号正文非字符串则传空串，停止不撤销已送达通知
 GYCPushFields.h[CM7T]: F:筛选原生信号及 APNs 平铺或嵌套字符串扩展 | R:code:ios/Sources/GYCPushBridge.m | A:GYCSignalFields,GYCNotificationFields | S:嵌套和根级业务字段并存时整条拒绝，信号无扩展允许空映射
 
 ===/Users/guoyang/gycrosskit/push/ios/Tests/===
@@ -60,13 +60,13 @@ hvigorfile.ts[RV4T]: F:为推送原生模块注册 Hvigor 库任务 | R:code:oho
 oh-package.json5[FV7T]: F:声明推送 HAR 名称、版本、导出入口和许可 | R:code:ohos/push-native/Index.ets | A:@gycrosskit/push-native | S:锁定 @jg/push 1.5.1，未显式依赖单独 JCore
 
 ===/Users/guoyang/gycrosskit/push/ohos/push-native/src/main/ets/===
-GycPush.ets[IM9M]: F:桥接鸿蒙 SDK 初始化、权限状态、注册、在线消息和 Want 点击 | R:code:ohos/push-native/Index.ets,code:ohos/tests/push.test.cjs | A:GycPush,PushCallbacks,start,handleWant,refreshAuthorization,stop | S:隐私设置完成后才初始化，按入口时间缓存至多八次点击五分钟。只消费点击解析的异步返回，停用时保留共享厂商令牌
+GycPush.ets[IM9M]: F:桥接鸿蒙初始化、授权、注册、在线消息及 Want 点击，正文与扩展分别回传 | R:code:ohos/push-native/Index.ets,code:ohos/tests/push.test.cjs | A:GycPush,PushCallbacks,start,handleWant,refreshAuthorization,stop | S:关闭扩展采集后才初始化。按入口时间暂存最多八次点击五分钟，解析只消费异步返回，停用时保留共享厂商令牌
 
 ===/Users/guoyang/gycrosskit/push/ohos/push-native/src/main/===
 module.json5[FV5T]: F:声明 PushNative 为支持默认设备及平板的 HAR 模块 | R:code:ohos/build-profile.json5 | A:PushNative | S:-
 
 ===/Users/guoyang/gycrosskit/push/ohos/tests/===
-push.test.cjs[TM7M]: F:转译实际 ArkTS 代码，回归冷启动队列、授权与停止重入 | R:code:ohos/push-native/src/main/ets/GycPush.ets | A:node --test | S:真实 DevEco 编译器配合系统及厂商替身，不能证明实际下发
+push.test.cjs[TM7M]: F:转译 ArkTS 源码回归冷启动队列、授权、停止重入及正文与扩展分离 | R:code:ohos/push-native/src/main/ets/GycPush.ets | A:node --test | S:系统和厂商边界用替身，不能证明真实下发或 HAR 可消费
 
 ===/Users/guoyang/gycrosskit/push/push-core/===
 build.gradle.kts[FV8T]: F:配置多平台核心目标、测试依赖和 staging 发布 | R:code:gradle/libs.versions.toml,code:build.gradle.kts | A:push-core | S:Android 只发布 release，排除 JPush 带入的 JCore 后严格固定 5.6.0
@@ -75,18 +75,18 @@ build.gradle.kts[FV8T]: F:配置多平台核心目标、测试依赖和 staging 
 AndroidManifest.xml[FS8T]: F:配置非导出的推送服务与宿主进程广播接收器 | R:code:push-core/src/androidMain/kotlin/io/github/gycrosskit/push/PushReceiver.kt | A:PushService,PushReceiver | S:移除自动初始化 Provider，认证和推送均需在同意后显式初始化
 
 ===/Users/guoyang/gycrosskit/push/push-core/src/androidMain/kotlin/io/github/gycrosskit/push/===
-AndroidPush.kt[IM9S]: F:安装 Android 进程级客户端，控制极光启动、授权读取和回调派发 | R:code:push-core/src/androidMain/kotlin/io/github/gycrosskit/push/PushReceiver.kt,code:push-core/src/commonMain/kotlin/io/github/gycrosskit/push/PushClient.kt | A:AndroidPush,install,client,refreshPermission,captureClick | S:配置须匹配清单。主线程投递前检查原会话，首次允许未启动点击，停用后禁止旧点击跨越再启动
-PushReceiver.kt[EM8T]: F:转交极光事件并解析扩展与点击标识 | R:code:push-core/src/androidMain/kotlin/io/github/gycrosskit/push/AndroidPush.kt | A:PushService,PushReceiver | S:非字符串字段整条拒收，缺失有效标识时不参与点击去重
+AndroidPush.kt[IM9S]: F:安装进程级推送客户端，管理极光启停、授权读取与带正文点击派发 | R:code:push-core/src/androidMain/kotlin/io/github/gycrosskit/push/PushReceiver.kt,code:push-core/src/commonMain/kotlin/io/github/gycrosskit/push/PushClient.kt | A:AndroidPush,install,client,refreshPermission,captureClick | S:配置须匹配清单，转主线程后核对原会话。仅首次冷启动允许无主点击，使用接收时刻计算有效期
+PushReceiver.kt[EM8T]: F:转交极光事件，拆分正文和扩展并选择通知交互标识 | R:code:push-core/src/androidMain/kotlin/io/github/gycrosskit/push/AndroidPush.kt | A:PushService,PushReceiver | S:非字符串扩展整条拒收，缺少有效标识时不参与短时点击去重
 
 ===/Users/guoyang/gycrosskit/push/push-core/src/androidUnitTest/kotlin/io/github/gycrosskit/push/===
 PushExtrasTest.kt[TM6T]: F:回归 Android 扩展字段拒收和通知标识隔离 | R:code:push-core/src/androidMain/kotlin/io/github/gycrosskit/push/PushReceiver.kt | A:PushExtrasTest | S:测试在 JVM 通过独立 JSON 依赖运行
 
 ===/Users/guoyang/gycrosskit/push/push-core/src/commonMain/kotlin/io/github/gycrosskit/push/===
-Push.kt[LM9T]: F:定义推送配置、状态、事件、停止结果和原生回调驱动 | R:code:push-core/src/commonMain/kotlin/io/github/gycrosskit/push/PushClient.kt | A:PushConfig,PushState,PushEvents,PushClick,PushDriver,NativePushDriver | S:受理与注册分开，原生停止统一报告 LIMITED，打印状态不暴露注册标识
-PushClient.kt[LM9S]: F:维护推送会话、信号流、待确认点击及丢弃通知 | R:code:push-core/src/commonMain/kotlin/io/github/gycrosskit/push/Push.kt | A:PushClient,start,stop,captureClickAt,acknowledge,isPending | S:配置固定到进程结束，在线信号不重播。点击最多八条五分钟，非空标识两秒内去重，先提交队列再通知订阅者
+Push.kt[LM9T]: F:定义推送配置、状态、事件、停止结果及原生回调驱动 | R:code:push-core/src/commonMain/kotlin/io/github/gycrosskit/push/PushClient.kt | A:PushConfig,PushState,PushEvents,PushClick,PushDriver,NativePushDriver | S:受理与注册分开。正文不进入业务扩展，状态字符串不含注册标识，原生停止统一报告 LIMITED
+PushClient.kt[LM9M]: F:隔离推送会话并管理在线信号、待确认点击和可选原文日志 | R:code:push-core/src/commonMain/kotlin/io/github/gycrosskit/push/Push.kt | A:PushClient,start,stop,captureClickAt,acknowledge,logger | S:进程固定配置，在线信号不重播。点击最多八条五分钟，非空标识两秒内去重，先写队列再通知。日志默认关闭，开启后输出应用和注册标识、正文及按键名过滤的扩展，冷点击首次有效启动才输出。同步订阅可能切换账号，记录原文前须再核对会话，重复停止也释放日志
 
 ===/Users/guoyang/gycrosskit/push/push-core/src/commonTest/kotlin/io/github/gycrosskit/push/===
-PushClientTest.kt[TM8M]: F:使用虚拟时间和驱动替身检查启停、授权、去重及回调重入 | R:code:push-core/src/commonMain/kotlin/io/github/gycrosskit/push/PushClient.kt | A:PushClientTest | S:延迟点击保留原始时限，过期时同步撤销或加入新点击不得复活旧队列
+PushClientTest.kt[TM8M]: F:以虚拟时间和驱动替身验证启停、授权、点击、原文日志及换号隔离 | R:code:push-core/src/commonMain/kotlin/io/github/gycrosskit/push/PushClient.kt | A:PushClientTest | S:同步切换账号后新日志不得收到旧标识、信号或点击原文，日志异常不能打断过期处理，过期回调不得复活旧点击
 
 ===/Users/guoyang/gycrosskit/push/scripts/===
 build.sh[OV8T]: F:按平台分发编译与归档任务并配置鸿蒙命令行环境 | R:code:scripts/package-maven.sh,code:verification/verify-ios.sh | A:compile,package,--platform | S:原生 Pod 检查和鸿蒙 HAR 不能由 KMP 目标编译代替
@@ -127,7 +127,7 @@ hvigor-config.json5[FV4T]: F:固定鸿蒙独立工程的 Hvigor 模型版本 | R
 
 ===/Users/guoyang/gycrosskit/push/verification/ios/===
 Podfile[TV7T]: F:创建静态依赖的 iOS 验证宿主并接入本地 Pod 与极光认证 | R:code:GycPushNative.podspec,code:verification/verify-ios.sh | A:PushProbe,PUSH_FRAMEWORK_DIR | S:仅传入框架目录时启用 PUSH_KMP 联编
-main.swift[TM7T]: F:检查 Swift 调用原生单例及 KMP 客户端回调签名 | R:code:verification/ios/Podfile,code:ios/Sources/GYCPushBridge.h | A:makeClient | S:仅在主执行器创建客户端，不发起实际注册
+main.swift[TM7T]: F:核验 Swift 组装原生桥、KMP 客户端、正文与扩展回调和日志闭包 | R:code:verification/ios/Podfile,code:ios/Sources/GYCPushBridge.h | A:makeClient | S:仅 PUSH_KMP 分支在主执行器创建客户端，不发起注册或系统授权
 
 ===/Users/guoyang/gycrosskit/push/verification/===
 verify-ios.sh[TV8T]: F:在构建目录安装 CocoaPods 并编译模拟器宿主，检查 SDK 版本和架构 | R:code:verification/ios/Podfile,code:verification/ios/main.swift | A:--native-only | S:默认必须先链接独立 KMP 模拟器框架，纯原生模式不验证跨语言导出

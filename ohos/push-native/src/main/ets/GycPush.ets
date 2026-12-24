@@ -6,8 +6,8 @@ export interface PushCallbacks {
   registered(id: string): void
   authorization(status: string): void
   failed(reason: string): void
-  signal(extras: Record<string, string>): void
-  captureClickAt(interactionId: string, extras: Record<string, string>, receivedAtMillis: number): void
+  signal(extras: Record<string, string>, body?: string): void
+  captureClickAt(interactionId: string, extras: Record<string, string>, receivedAtMillis: number, body?: string): void
 }
 
 function fields(extras?: Record<string, Object>): Record<string, string> | undefined {
@@ -42,7 +42,7 @@ class Receiver extends CallBackMsg {
 
   onCustomMessage(message: JCustomMessage): void {
     const extras = fields(message.extras)
-    if (extras) this.events?.signal(extras)
+    if (extras) this.events?.signal(extras, message.content)
   }
 }
 
@@ -197,7 +197,7 @@ export class GycPush {
       const extras = message ? fields(message.extras) : undefined
       if (Date.now() - click.time >= MAX_AGE_MS) this.onClickDrop?.('expired')
       else if (!extras) this.onClickDrop?.('invalid')
-      else receiver.events.captureClickAt(click.id, extras, click.time)
+      else receiver.events.captureClickAt(click.id, extras, click.time, message?.content)
     } catch (e) {
       if (this.pending[0] === click) this.onClickDrop?.('parse_failed')
     } finally {

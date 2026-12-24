@@ -35,12 +35,13 @@ internal class PushReceiver : JPushMessageReceiver() {
 
     override fun onMessage(context: Context, message: CustomMessage) {
         val raw = message.extra
-        AndroidPush.dispatch { events -> parseExtras(raw)?.let(events::signal) }
+        val body = message.message
+        AndroidPush.dispatch { events -> parseExtras(raw)?.let { events.signal(it, body) } }
     }
 
     override fun onNotifyMessageOpened(context: Context, message: NotificationMessage) {
         val id = interactionId(message.msgId, message.notificationId)
-        AndroidPush.opened(context.applicationContext, id, message.notificationExtras)
+        AndroidPush.opened(context.applicationContext, id, message.notificationExtras, message.notificationContent)
     }
 }
 

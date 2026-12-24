@@ -34,7 +34,7 @@ object AndroidPush {
         main.post { if (owner === driver?.events) callback(owner) }
     }
 
-    internal fun opened(context: Context, interactionId: String, rawExtras: String?) {
+    internal fun opened(context: Context, interactionId: String, rawExtras: String?, body: String?) {
         val owner = driver?.events
         val receivedAt = System.currentTimeMillis()
         val extras = parseExtras(rawExtras) ?: return
@@ -43,13 +43,13 @@ object AndroidPush {
             // 只有首次冷启动允许无主点击。撤回前排队的回调不能跨过 stop。
             if (owner == null && platform?.hasStopped == true) return@post
             if (owner != null && owner !== platform?.events) return@post
-            install(context).captureClickAt(interactionId, extras, receivedAt)
+            install(context).captureClickAt(interactionId, extras, receivedAt, body)
         }
     }
 
     /** 仅用于选择显式目标 Activity 的宿主。不要同时转交 SDK 默认点击。 */
-    fun captureClick(interactionId: String, extras: Map<String, String>) {
-        client.captureClick(interactionId, extras)
+    fun captureClick(interactionId: String, extras: Map<String, String>, body: String? = null) {
+        client.captureClick(interactionId, extras, body)
     }
 }
 

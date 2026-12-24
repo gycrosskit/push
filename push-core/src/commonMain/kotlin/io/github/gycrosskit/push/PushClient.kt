@@ -39,6 +39,29 @@ class PushClient internal constructor(
     val pendingClicks = clicks.asStateFlow()
     val clickDrops = drops.asSharedFlow()
 
+    /** 主线程、默认关闭。包含注册信息、消息原文及业务参数，stop 后需重新安装。 */
+    var logger: ((String) -> Unit)? = null
+    private var logging = false
+
+    private fun log(message: String) {
+        val sink = logger ?: return
+        if (logging) return
+        logging = true
+        try {
+            sink("Push $message".replace("\r", "\\r").replace("\n", "\\n"))
+        } catch (_: Exception) {
+            // 宿主日志故障不能打断 SDK 回调或改变点击确认。
+        } finally {
+            logging = false
+        }
+    }
+
+    private fun logMessage(event: String, body: String?, extras: Map<String, String>) {
+        if (logger == null) return
+        val fields = extras.filterKeys { !credential.containsMatchIn(it) }
+        log("$event body=${body.orEmpty()} extras=$fields")
+    }
+
     private var installed: PushConfig? = null
     private var active: Session? = null
     private var stopping = false
@@ -48,6 +71,15 @@ class PushClient internal constructor(
     private var expiry: Job? = null
 
     fun start(config: PushConfig): StartResult {
+        val sink = logger
+        val result = startSession(config)
+        if (sink != null && sink === logger) {
+            log("start result=$result status=${current.value.status} appKey=${config.appKey} pending=${clicks.value.size}")
+        }
+        return result
+    }
+
+    private fun startSession(config: PushConfig): StartResult {
         if (stopping) return StartResult.FAILED
         if (config.appKey.isBlank() || config.channel.isBlank()) return StartResult.INVALID_CONFIG
         // 原生 SDK 的应用身份属于进程。stop 不能保证解除底层绑定。
@@ -57,11 +89,17 @@ class PushClient internal constructor(
             active = null
             releaseDriver()
         }
+        // 首次有效启动时交接冷点击，注册失败重试不重复输出。
+        val cold = if (installed == null) clicks.value else emptyList()
         installed = config
         val session = Session()
         active = session
         current.value = PushState(PushStatus.STARTING)
         try {
+            for (click in cold) {
+                if (active !== session) return StartResult.FAILED
+                if (isPending(click.clickId)) logMessage("click cold id=${click.clickId}", click.body, click.extras)
+            }
             if (active === session) driver.start(config, session)
         } catch (_: Exception) {
             if (active === session) {
@@ -77,7 +115,10 @@ class PushClient internal constructor(
     }
 
     fun stop(): StopResult {
-        if (stopping || current.value.status == PushStatus.STOPPED) return lastStop
+        if (stopping || current.value.status == PushStatus.STOPPED) {
+            logger = null
+            return lastStop
+        }
         stopping = true
         active = null
         lastStop = releaseDriver()
@@ -85,6 +126,8 @@ class PushClient internal constructor(
         expiry = null
         recent.clear()
         clicks.value = emptyList()
+        log("stop result=$lastStop")
+        logger = null
         stopping = false
         current.value = PushState(PushStatus.STOPPED)
         return lastStop
@@ -97,33 +140,35 @@ class PushClient internal constructor(
     }
 
     /** 系统冷启动入口可早于 SDK 初始化。interactionId 只在短窗口内去重。 */
-    fun captureClick(interactionId: String, extras: Map<String, String>) {
+    fun captureClick(interactionId: String, extras: Map<String, String>, body: String? = null) {
         val now = Clock.System.now().toEpochMilliseconds()
-        enqueue(interactionId, extras, now, now)
+        enqueue(interactionId, extras, now, now, body)
     }
 
     /** 原生入口需异步解析时传入入口采集的时间，不采用消息载荷提供的时间。 */
-    fun captureClickAt(interactionId: String, extras: Map<String, String>, receivedAtMillis: Long) {
-        enqueue(interactionId, extras, receivedAtMillis, Clock.System.now().toEpochMilliseconds())
+    fun captureClickAt(interactionId: String, extras: Map<String, String>, receivedAtMillis: Long, body: String? = null) {
+        enqueue(interactionId, extras, receivedAtMillis, Clock.System.now().toEpochMilliseconds(), body)
     }
 
-    private fun enqueue(interactionId: String, extras: Map<String, String>, receivedAtMillis: Long, wall: Long) {
+    private fun enqueue(interactionId: String, extras: Map<String, String>, receivedAtMillis: Long, wall: Long, body: String?) {
         if (stopping || current.value.status == PushStatus.STOPPED) return
         if (receivedAtMillis <= wall - TTL_MS) {
-            drops.tryEmit(ClickDrop.EXPIRED)
+            reportDrop(ClickDrop.EXPIRED)
             return
         }
         val now = elapsed()
         recent.entries.removeAll { it.value <= now }
         if (interactionId.isNotBlank()) {
-            if (interactionId in recent) return
+            if (interactionId in recent) return log("click duplicate")
             if (recent.size >= MAX_RECENT) recent.remove(recent.keys.first())
             recent[interactionId] = now + DUPLICATE_MS
         }
         val received = receivedAtMillis.coerceAtMost(wall)
         val deadline = now + TTL_MS - (wall - received)
-        val click = PushClick((++sequence).toString(), received, deadline, extras.toMap())
+        val click = PushClick((++sequence).toString(), received, deadline, extras.toMap(), if (installed == null) body else null)
+        val owner = active
         publish((clicks.value + click).sortedBy { it.deadline })
+        if (owner != null && active === owner) logMessage("click queued id=${click.clickId} pending=${clicks.value.size}", body, click.extras)
     }
 
     fun acknowledge(clickId: String) {
@@ -147,29 +192,51 @@ class PushClient internal constructor(
         }
         // 主线程订阅者可能立即 stop 或提交下一次点击。回调前必须完成队列写入。
         clicks.value = next
-        repeat(ordered.size - valid.size) { drops.tryEmit(ClickDrop.EXPIRED) }
-        if (valid.size > MAX_PENDING) drops.tryEmit(ClickDrop.OVERFLOW)
+        if (acknowledged != null && valid.any { it.clickId == acknowledged }) {
+            log("click acknowledged id=$acknowledged pending=${next.size}")
+        }
+        repeat(ordered.size - valid.size) { reportDrop(ClickDrop.EXPIRED) }
+        if (valid.size > MAX_PENDING) reportDrop(ClickDrop.OVERFLOW)
+    }
+
+    private fun reportDrop(reason: ClickDrop) {
+        drops.tryEmit(reason)
+        log("click dropped reason=$reason")
     }
 
     private inner class Session : PushEvents {
         override fun registered(registrationId: String) {
             if (active !== this || registrationId.isBlank()) return
+            if (registrationId == current.value.registrationId) return
             current.value = current.value.copy(
                 status = PushStatus.REGISTERED, registrationId = registrationId, error = null,
             )
+            if (active === this) log("registered registrationId=$registrationId")
         }
 
         override fun permission(value: PushPermission) {
-            if (active === this) current.value = current.value.copy(permission = value)
+            if (active !== this || current.value.permission == value) return
+            current.value = current.value.copy(permission = value)
+            if (active === this) log("permission status=$value")
         }
 
         override fun failed(reason: String) {
             if (active !== this) return
             current.value = current.value.copy(status = PushStatus.FAILED, registrationId = null, error = reason)
+            // 自定义 driver 的 reason 可能含厂商原文，不能直接写入日志。
+            val code = when (reason) {
+                "JPUSH_MANIFEST_MISMATCH", "invalid_configuration", "empty_registration_id",
+                "push_privacy_failed", "push_init_failed" -> reason
+                else -> if (reason.matches(Regex("(JPUSH_INIT_|registration_)-?[0-9]{1,6}"))) reason else "unknown"
+            }
+            if (active === this) log("failure code=$code")
         }
 
-        override fun signal(extras: Map<String, String>) {
-            if (active === this) online.tryEmit(this to PushSignal(extras.toMap()))
+        override fun signal(extras: Map<String, String>, body: String?) {
+            if (active !== this) return
+            val subscribed = online.subscriptionCount.value > 0
+            online.tryEmit(this to PushSignal(extras.toMap()))
+            if (active === this) logMessage("signal received subscribed=$subscribed", body, extras)
         }
 
         override fun clicked(interactionId: String, extras: Map<String, String>) {
@@ -178,6 +245,7 @@ class PushClient internal constructor(
     }
 
     private companion object {
+        val credential = Regex("token|secret|password|authorization|cookie|signature|credential", RegexOption.IGNORE_CASE)
         const val MAX_PENDING = 8
         const val MAX_RECENT = 32
         const val TTL_MS = 300_000L

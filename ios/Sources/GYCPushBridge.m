@@ -34,7 +34,7 @@
     // Scene and the notification delegate can report one tap in either order.
     NSString *interaction = [NSString stringWithFormat:@"%@/%.3f", note.request.identifier,
                              note.date.timeIntervalSince1970];
-    self.onClick(interaction, fields);
+    self.onClick(interaction, fields, note.request.content.body ?: @"");
 }
 
 - (void)startWithAppKey:(NSString *)appKey
@@ -42,7 +42,7 @@
              production:(BOOL)production
           launchOptions:(NSDictionary *)options
          onRegistration:(void (^)(NSString *))registration
-               onSignal:(void (^)(NSDictionary<NSString *, NSString *> *))signal
+               onSignal:(void (^)(NSDictionary<NSString *, NSString *> *, NSString *))signal
         onAuthorization:(void (^)(NSString *))authorization
                 onError:(void (^)(NSString *))error {
     NSArray *configuration = @[appKey, channel, @(production)];
@@ -60,7 +60,8 @@
                                      usingBlock:^(NSNotification *notification) {
         if (self->_generation != generation) return;
         NSDictionary *fields = GYCSignalFields(notification.userInfo[@"extras"]);
-        if (fields) signal(fields);
+        id content = notification.userInfo[@"content"];
+        if (fields) signal(fields, [content isKindOfClass:NSString.class] ? content : @"");
     }];
     __block NSString *reportedID = nil;
     _loginObserver = [center addObserverForName:kJPFNetworkDidLoginNotification

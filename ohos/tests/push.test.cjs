@@ -46,7 +46,7 @@ function fixture(t) {
     authorization: state => output.push(state),
     failed: reason => output.push(reason)
   }
-  return { push, sdk, output, manager: modules['@kit.NotificationKit'].notificationManager, advance: ms => { now += ms },
+  return { push, sdk, output, events, manager: modules['@kit.NotificationKit'].notificationManager, advance: ms => { now += ms },
     start: (key = 'test') => push.start({ getApplicationContext: () => ({}) }, key, 'demo', events),
     click: id => push.handleWant({ parameters: { id } }) }
 }
@@ -224,4 +224,18 @@ test('淘汰回调中同步撤回同意，后续重新启动不处理旧队列',
   click('current')
   await tick()
   assert.deepEqual(output.filter(Array.isArray), [['current', 500]])
+})
+
+test('正文和业务扩展分开转交', async t => {
+  const { events, start, sdk, click } = fixture(t)
+  const received = []
+  events.signal = (extras, body) => received.push([extras.id, body])
+  events.captureClickAt = (_, extras, at, body) => received.push([extras.id, at, body])
+  sdk.setClickWant = async want => ({ extras: want.parameters, content: 'notification' })
+  start()
+  await tick()
+  sdk.receiver.onCustomMessage({ extras: { id: 'a' }, content: 'message' })
+  click('b')
+  await tick()
+  assert.deepEqual(received, [['a', 'message'], ['b', 500, 'notification']])
 })

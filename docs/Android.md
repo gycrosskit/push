@@ -4,6 +4,12 @@
 
 ## 配置和启动
 
+请在宿主主清单的 application 中显式移除自动初始化入口。只依赖库清单时，认证 AAR 的合并优先级可能更高，导致隐私同意前仍有初始化入口。检查各变体的最终合并清单。manifest 根节点需声明 `xmlns:tools="http://schemas.android.com/tools"`。
+
+```xml
+<provider android:name="cn.jpush.android.service.InitProvider" tools:node="remove" />
+```
+
 在每个变体的 `manifestPlaceholders` 中注入 `JPUSH_APPKEY` 和 `JPUSH_CHANNEL`，均使用字符串。AppKey 来自宿主的构建配置，客户端无需服务端密钥。配置示例使用宿主提供的 `appKey` 和 `channel`。
 
 ```kotlin
@@ -42,7 +48,7 @@ if (hasPrivacyConsent) {
 按[极光通知点击说明](https://docs.jiguang.cn/jpush/practice/intent)为每条通知选择一条入口。
 
 1. **SDK 点击回调**。不配置目标地址时，组件的 `onNotifyMessageOpened` 处理点击，并以 SDK 消息 ID 或正数通知编号短时去重。两者均不可用时不共用默认编号，交由宿主合并在途导航。接收器可在业务订阅前创建客户端并暂存点击。组件不会从广播中强行启动 Activity，需分别验证各通道是否按预期拉起宿主。
-2. **指定目标 Activity**。宿主在 `onCreate` 和 `onNewIntent` 中识别本应用约定的通知格式，提取经过校验的交互标识及扩展后调用 `AndroidPush.captureClick(interactionId, extras)`。即使 URI 为空也要检查通知扩展。重建时不要重新提交同一个 Intent。不要将任意外部 Intent 的 extras 直接传给业务导航。
+2. **指定目标 Activity**。宿主在 `onCreate` 和 `onNewIntent` 中识别本应用约定的通知格式，提取经过校验的交互标识及扩展后调用 `AndroidPush.captureClick(interactionId, extras, body)`。可选正文 body 只用于诊断。即使 URI 为空也要检查通知扩展。重建时不要重新提交同一个 Intent。不要将任意外部 Intent 的 extras 直接传给业务导航。
 
 宿主收到点击后先检查当前授权与账号，再保存待处理意图或明确拒绝，最后调用 `push.acknowledge(clickId)`。点击缓存只在当前进程内有效。点击时间以 SDK 回调入口为准。转回主线程时会核对所属会话，首次冷启动排队的点击不能跨过停止操作。若厂商在重新启动后才首次交付旧消息，组件无法凭 SDK 回调判断原账号，仍需宿主校验。
 
@@ -52,3 +58,7 @@ if (hasPrivacyConsent) {
 - 组件声明一个默认进程的非导出接收器和一个 `:pushcore` 的非导出 JCommonService 子类。请勿重复声明。SDK 子进程不安装业务订阅，进程之间不共享 Kotlin 状态。
 - JPush AAR 还声明位置、设备信息、应用列表、Wi-Fi 和存储等可选权限。宿主结合认证等依赖审查最终清单，按需移除未使用权限。组件不会发起这些授权。
 - 检查发布变体的依赖树中仅有 JCore 5.6.0，并在压缩包中验证真实设备注册、权限拒绝、前台消息、冷启动和热启动点击、停止与重启，以及同时接入认证时的运营商登录。
+
+## 压缩构建排查
+
+JPush 6.3.1 的采集配置 Builder 在桌面 JVM 直接加载时可触发 VerifyError。API 24 隔离测试中 D8 和 R8 都保留栈图警告，但 Push 独立压缩 APK 能执行。若同时引入 JVerification 3.4.8，联通认证代码可能依赖 Bouncy Castle。先检查 releaseRuntimeClasspath 和 R8 缺失类报告。独立样例补充 org.bouncycastle:bcprov-jdk18on:1.81 后通过，仅为该样例的验证组合。实际宿主按已有依赖与厂商要求核验，不要全局忽略警告或关闭字节码校验。

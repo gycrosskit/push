@@ -29,6 +29,7 @@ class PushClick internal constructor(
     val receivedAtMillis: Long,
     internal val deadline: Long,
     val extras: Map<String, String>,
+    internal val body: String?,
 )
 
 /** 生命周期与事件均在主线程串行执行。每次 start 使用独立的 events，不缓存跨会话回调。 */
@@ -41,7 +42,7 @@ interface PushEvents {
     fun registered(registrationId: String)
     fun permission(value: PushPermission)
     fun failed(reason: String)
-    fun signal(extras: Map<String, String>)
+    fun signal(extras: Map<String, String>, body: String? = null)
     fun clicked(interactionId: String, extras: Map<String, String>)
 
     fun authorization(status: String) = permission(

@@ -11,7 +11,7 @@ NS_SWIFT_UI_ACTOR
 + (instancetype)new NS_UNAVAILABLE;
 
 /// Install before Scene connection. Capturing a response never starts the SDK.
-@property(nonatomic, copy, nullable) void (^onClick)(NSString *interactionId, NSDictionary<NSString *, NSString *> *extras);
+@property(nonatomic, copy, nullable) void (^onClick)(NSString *interactionId, NSDictionary<NSString *, NSString *> *extras, NSString *body);
 - (void)captureResponse:(UNNotificationResponse *)response NS_SWIFT_NAME(capture(_:));
 
 /// Call after privacy consent. Does not request notification authorization.
@@ -20,7 +20,7 @@ NS_SWIFT_UI_ACTOR
              production:(BOOL)production
           launchOptions:(nullable NSDictionary<UIApplicationLaunchOptionsKey, id> *)options
          onRegistration:(void (^)(NSString *registrationID))registration
-               onSignal:(void (^)(NSDictionary<NSString *, NSString *> *extras))signal
+               onSignal:(void (^)(NSDictionary<NSString *, NSString *> *extras, NSString *body))signal
         onAuthorization:(void (^)(NSString *status))authorization
                 onError:(void (^)(NSString *reason))error
     NS_SWIFT_NAME(start(appKey:channel:production:launchOptions:onRegistration:onSignal:onAuthorization:onError:));
