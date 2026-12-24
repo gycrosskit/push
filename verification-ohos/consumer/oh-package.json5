@@ -1,0 +1,8 @@
+{
+  "name": "push-consumer",
+  "version": "0.1.0",
+  "main": "Index.ets",
+  "dependencies": {
+    "@gycrosskit/push-native": "file:../../ohos/push-native/build/default/outputs/default/PushNative.har"
+  }
+}

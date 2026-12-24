@@ -1,0 +1,15 @@
+{
+  "name": "@gycrosskit/push-native",
+  "version": "0.1.0",
+  "description": "GY CrossKit 鸿蒙推送原生接入，转交注册状态、在线信号与通知点击",
+  "main": "Index.ets",
+  "author": {
+    "name": "gycrosskit",
+    "url": "https://github.com/gycrosskit/push"
+  },
+  "repository": "https://github.com/gycrosskit/push",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@jg/push": "1.5.1"
+  }
+}
