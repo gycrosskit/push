@@ -1,0 +1,530 @@
+{
+  "version": 1,
+  "created_at": "2026-12-24T03:23:55Z",
+  "updated_at": "2026-12-24T03:27:23Z",
+  "files": {
+    ".gitattributes": {
+      "role": "index",
+      "sha256": "21fa16a2122e2b0360b47502c577428b645437e08e9e87ffba661f84853cb476",
+      "size": 291,
+      "normalized_sha256": "21fa16a2122e2b0360b47502c577428b645437e08e9e87ffba661f84853cb476"
+    },
+    ".gitignore": {
+      "role": "index",
+      "sha256": "2a9edd002eaa9285acf1ef7a439d5d71a696d185a02bce31adf5f567c02cd04c",
+      "size": 306,
+      "normalized_sha256": "2a9edd002eaa9285acf1ef7a439d5d71a696d185a02bce31adf5f567c02cd04c"
+    },
+    "AGENTS.md": {
+      "role": "index",
+      "sha256": "d4d54bf3b0126c79f4ad4cfd451980f1ea072103e18c11e46fd9260486e20fec",
+      "size": 14706,
+      "normalized_sha256": "d4d54bf3b0126c79f4ad4cfd451980f1ea072103e18c11e46fd9260486e20fec"
+    },
+    "CHANGELOG.md": {
+      "role": "index",
+      "sha256": "32b1b02d607a679fb0dfacb2c9d0e8cc5646f986587ab174e737cf65b771f58f",
+      "size": 504,
+      "normalized_sha256": "32b1b02d607a679fb0dfacb2c9d0e8cc5646f986587ab174e737cf65b771f58f"
+    },
+    "GycPushNative.podspec": {
+      "role": "index",
+      "sha256": "be7e3e20bee7fc36bf5525562e29b82be425bd79f20b98980c9c1049f85d2515",
+      "size": 718,
+      "normalized_sha256": "be7e3e20bee7fc36bf5525562e29b82be425bd79f20b98980c9c1049f85d2515"
+    },
+    "LICENSE": {
+      "role": "index",
+      "sha256": "c69e86da3fc2081768d5839c99bf63ee397a308f78e6f61cd2babc530a36f9cc",
+      "size": 11356,
+      "normalized_sha256": "c69e86da3fc2081768d5839c99bf63ee397a308f78e6f61cd2babc530a36f9cc"
+    },
+    "README.md": {
+      "role": "index",
+      "sha256": "71fb14c647515035cd91d4d17d68b81444ec5c443b1af826e345046f62615694",
+      "size": 4355,
+      "normalized_sha256": "71fb14c647515035cd91d4d17d68b81444ec5c443b1af826e345046f62615694"
+    },
+    "aoci.code.txt": {
+      "role": "index",
+      "sha256": "a869c95bb3dc467b0c6ec1cdf54c43cd0f24a46b335037807c35f1ff3a26ad84",
+      "size": 16840,
+      "normalized_sha256": "a869c95bb3dc467b0c6ec1cdf54c43cd0f24a46b335037807c35f1ff3a26ad84"
+    },
+    "aoci.meta.txt": {
+      "role": "index",
+      "sha256": "fbc304fa05182547e96f1f8404c7c30ad6c366bba9589523f1019c2c1da0427c",
+      "size": 1989,
+      "normalized_sha256": "fbc304fa05182547e96f1f8404c7c30ad6c366bba9589523f1019c2c1da0427c"
+    },
+    "aoci.txt": {
+      "role": "index",
+      "sha256": "7e41fce7622ddc7d8b94f154c8256837ac8112f26eb8046dc9e57c5775d8f0c6",
+      "size": 293,
+      "normalized_sha256": "7e41fce7622ddc7d8b94f154c8256837ac8112f26eb8046dc9e57c5775d8f0c6"
+    },
+    "build.gradle.kts": {
+      "role": "index",
+      "sha256": "40358478e3a83dbc17ee041169ab570926a5902dd44e24d4f87f4655961b3478",
+      "size": 978,
+      "normalized_sha256": "40358478e3a83dbc17ee041169ab570926a5902dd44e24d4f87f4655961b3478"
+    },
+    "docs/Android.md": {
+      "role": "index",
+      "sha256": "db80364dcbed4b6c773920c4f49cadcede3249459147675c7905c38cde7faa4c",
+      "size": 5673,
+      "normalized_sha256": "db80364dcbed4b6c773920c4f49cadcede3249459147675c7905c38cde7faa4c"
+    },
+    "docs/iOS.md": {
+      "role": "index",
+      "sha256": "ff6976a33136f57be99a0234185390aeec49feb7185e140917fdf61769db75bd",
+      "size": 6180,
+      "normalized_sha256": "ff6976a33136f57be99a0234185390aeec49feb7185e140917fdf61769db75bd"
+    },
+    "docs/功能与平台差异.md": {
+      "role": "index",
+      "sha256": "b6eab2826dbc3b32a8fb6a1864b74e19e396f1d445d3dc0a639e27fd00dcb940",
+      "size": 8064,
+      "normalized_sha256": "b6eab2826dbc3b32a8fb6a1864b74e19e396f1d445d3dc0a639e27fd00dcb940"
+    },
+    "docs/鸿蒙.md": {
+      "role": "index",
+      "sha256": "ff5c9906b2c1c5c72acd8146de73f2882f4ef10d60bb82d2cd60eb9bf60339ae",
+      "size": 5122,
+      "normalized_sha256": "ff5c9906b2c1c5c72acd8146de73f2882f4ef10d60bb82d2cd60eb9bf60339ae"
+    },
+    "gradle.properties": {
+      "role": "index",
+      "sha256": "cafa991d9718c86f98e97f8c55cc5c296145e0f192d107a5a63955fe56b0b1cd",
+      "size": 117,
+      "normalized_sha256": "cafa991d9718c86f98e97f8c55cc5c296145e0f192d107a5a63955fe56b0b1cd"
+    },
+    "gradle/libs.versions.toml": {
+      "role": "index",
+      "sha256": "57956333cf4638a85c8a6cb0c7781a506477d0fbec60983894a66357ca1d371f",
+      "size": 372,
+      "normalized_sha256": "57956333cf4638a85c8a6cb0c7781a506477d0fbec60983894a66357ca1d371f"
+    },
+    "gradle/native-toolchain.properties": {
+      "role": "index",
+      "sha256": "ca6881c69ac4b9eefa1654e378ac43f080d73e0ed853efcfc965c28b0a71ec9d",
+      "size": 88,
+      "normalized_sha256": "ca6881c69ac4b9eefa1654e378ac43f080d73e0ed853efcfc965c28b0a71ec9d"
+    },
+    "gradle/wrapper/gradle-wrapper.jar": {
+      "role": "index",
+      "sha256": "e996d452d2645e70c01c11143ca2d3742734a28da2bf61f25c82bdc288c9e637",
+      "size": 59203
+    },
+    "gradle/wrapper/gradle-wrapper.properties": {
+      "role": "index",
+      "sha256": "2beab1a3e1373ae87c55749d00c54acaba67b52d88d0c2ff84035640832e6ae5",
+      "size": 301,
+      "normalized_sha256": "2beab1a3e1373ae87c55749d00c54acaba67b52d88d0c2ff84035640832e6ae5"
+    },
+    "gradlew": {
+      "role": "index",
+      "sha256": "63135287117a1e6d12c84580f1f49c61d1ba02218ecd28660605e97f976e7d65",
+      "size": 5766,
+      "normalized_sha256": "63135287117a1e6d12c84580f1f49c61d1ba02218ecd28660605e97f976e7d65"
+    },
+    "gradlew.bat": {
+      "role": "index",
+      "sha256": "c46a27c79007746de5922b17abb6230d64ad8b1ba3ad1585ee5c6543c2a9b129",
+      "size": 2674,
+      "normalized_sha256": "c46a27c79007746de5922b17abb6230d64ad8b1ba3ad1585ee5c6543c2a9b129"
+    },
+    "ios/Sources/GYCPushBridge.h": {
+      "role": "index",
+      "sha256": "f18885f4da064d119f39e7d00f38f606e201dbc4435abab1690083b6fb3f104b",
+      "size": 1602,
+      "normalized_sha256": "f18885f4da064d119f39e7d00f38f606e201dbc4435abab1690083b6fb3f104b"
+    },
+    "ios/Sources/GYCPushBridge.m": {
+      "role": "index",
+      "sha256": "b5bc8ad74a077165b119acecb824817eabbbfd9053e7d99b4b6089b790d40816",
+      "size": 5544,
+      "normalized_sha256": "b5bc8ad74a077165b119acecb824817eabbbfd9053e7d99b4b6089b790d40816"
+    },
+    "ios/Sources/GYCPushFields.h": {
+      "role": "index",
+      "sha256": "5fdcfc8f0917605554880c783b4487e3926ab5a891af53a9c8a559925b8b402c",
+      "size": 1154,
+      "normalized_sha256": "5fdcfc8f0917605554880c783b4487e3926ab5a891af53a9c8a559925b8b402c"
+    },
+    "ios/Tests/PushFields.m": {
+      "role": "index",
+      "sha256": "509538cd944d2bc1f502f86545c9c0cc44b81450b1e6ff613058f659047cc7f3",
+      "size": 978,
+      "normalized_sha256": "509538cd944d2bc1f502f86545c9c0cc44b81450b1e6ff613058f659047cc7f3"
+    },
+    "jitpack-install.sh": {
+      "role": "index",
+      "sha256": "68d6af4d63edfb1e01eb61f49ed2ed4bb094978875a29238d29bf3ad1cc80315",
+      "size": 4709,
+      "normalized_sha256": "68d6af4d63edfb1e01eb61f49ed2ed4bb094978875a29238d29bf3ad1cc80315"
+    },
+    "jitpack-metadata.py": {
+      "role": "index",
+      "sha256": "9d6becda7241ba10df34fe335e17fb93904be772868cc9ad4ffae4a8bc74a448",
+      "size": 2999,
+      "normalized_sha256": "9d6becda7241ba10df34fe335e17fb93904be772868cc9ad4ffae4a8bc74a448"
+    },
+    "jitpack.yml": {
+      "role": "index",
+      "sha256": "5c6fb5baed7a45cf5035672313a03bb05d7d39137a9a61e434c64d184ebb054a",
+      "size": 61,
+      "normalized_sha256": "5c6fb5baed7a45cf5035672313a03bb05d7d39137a9a61e434c64d184ebb054a"
+    },
+    "ohos/AppScope/app.json5": {
+      "role": "index",
+      "sha256": "a2eb9f3caf054e80b4f697e0fedeaa570c7388af5f2a35d1bc24eebe43d85fa2",
+      "size": 211,
+      "normalized_sha256": "a2eb9f3caf054e80b4f697e0fedeaa570c7388af5f2a35d1bc24eebe43d85fa2"
+    },
+    "ohos/build-profile.json5": {
+      "role": "index",
+      "sha256": "ecb0b2f872c0a10224dfe8d75ed9b95ab9ed284539e66c99c84162935ee11752",
+      "size": 334,
+      "normalized_sha256": "ecb0b2f872c0a10224dfe8d75ed9b95ab9ed284539e66c99c84162935ee11752"
+    },
+    "ohos/hvigor/hvigor-config.json5": {
+      "role": "index",
+      "sha256": "01a4a20bc34adffe85e2328cc2314c1128e5f2da4d276dd3e08b2d75100b16c1",
+      "size": 108,
+      "normalized_sha256": "01a4a20bc34adffe85e2328cc2314c1128e5f2da4d276dd3e08b2d75100b16c1"
+    },
+    "ohos/hvigorfile.ts": {
+      "role": "index",
+      "sha256": "284df6f71686f395e87b74419fbe0c34529a647809513fa7944cbcba01908854",
+      "size": 103,
+      "normalized_sha256": "284df6f71686f395e87b74419fbe0c34529a647809513fa7944cbcba01908854"
+    },
+    "ohos/oh-package.json5": {
+      "role": "index",
+      "sha256": "6b2a893bf0a425ec30c0361da2fcbe8852c78ed321b98b5480cb939841334b21",
+      "size": 99,
+      "normalized_sha256": "6b2a893bf0a425ec30c0361da2fcbe8852c78ed321b98b5480cb939841334b21"
+    },
+    "ohos/push-native/CHANGELOG.md": {
+      "role": "index",
+      "sha256": "630290d1de8ff657e8cfd17a109e2a62b45c091b7560665c8c9ad5d5dc5118e8",
+      "size": 189,
+      "normalized_sha256": "630290d1de8ff657e8cfd17a109e2a62b45c091b7560665c8c9ad5d5dc5118e8"
+    },
+    "ohos/push-native/Index.ets": {
+      "role": "index",
+      "sha256": "b7345f1ee9be67d2aaee0efd5cdf863279897347be14aae526b7fc4df08dbe23",
+      "size": 64,
+      "normalized_sha256": "b7345f1ee9be67d2aaee0efd5cdf863279897347be14aae526b7fc4df08dbe23"
+    },
+    "ohos/push-native/LICENSE": {
+      "role": "index",
+      "sha256": "c69e86da3fc2081768d5839c99bf63ee397a308f78e6f61cd2babc530a36f9cc",
+      "size": 11356,
+      "normalized_sha256": "c69e86da3fc2081768d5839c99bf63ee397a308f78e6f61cd2babc530a36f9cc"
+    },
+    "ohos/push-native/README.md": {
+      "role": "index",
+      "sha256": "ce0fe3582d09610a26add83a4aa98f5d5ba1d2ea7a280d8f4be8d3c36359c8e7",
+      "size": 718,
+      "normalized_sha256": "ce0fe3582d09610a26add83a4aa98f5d5ba1d2ea7a280d8f4be8d3c36359c8e7"
+    },
+    "ohos/push-native/build-profile.json5": {
+      "role": "index",
+      "sha256": "3e0d7b0aab87ea90dd16bede7e0a093d3d781b475c52e6233012eddb078be63e",
+      "size": 93,
+      "normalized_sha256": "3e0d7b0aab87ea90dd16bede7e0a093d3d781b475c52e6233012eddb078be63e"
+    },
+    "ohos/push-native/hvigorfile.ts": {
+      "role": "index",
+      "sha256": "8c004b8b98616fc371de71759be919b5f94a2c778da75e6501902b9af6d22d40",
+      "size": 103,
+      "normalized_sha256": "8c004b8b98616fc371de71759be919b5f94a2c778da75e6501902b9af6d22d40"
+    },
+    "ohos/push-native/oh-package.json5": {
+      "role": "index",
+      "sha256": "9648fd80d4e69bbf55c381feae7cc2a5dfd988d21923e54d7c4e82c0bd3d1979",
+      "size": 416,
+      "normalized_sha256": "9648fd80d4e69bbf55c381feae7cc2a5dfd988d21923e54d7c4e82c0bd3d1979"
+    },
+    "ohos/push-native/src/main/ets/GycPush.ets": {
+      "role": "index",
+      "sha256": "da421169588792f76aa1a42e3a7b18f6162592198792719cc9653e2a0ef566b1",
+      "size": 7824,
+      "normalized_sha256": "da421169588792f76aa1a42e3a7b18f6162592198792719cc9653e2a0ef566b1"
+    },
+    "ohos/push-native/src/main/module.json5": {
+      "role": "index",
+      "sha256": "81f2a85fdc2fc581ed3605ead70d2e71e320c91776a2adcbbaa21dab386a83ee",
+      "size": 108,
+      "normalized_sha256": "81f2a85fdc2fc581ed3605ead70d2e71e320c91776a2adcbbaa21dab386a83ee"
+    },
+    "ohos/tests/push.test.cjs": {
+      "role": "index",
+      "sha256": "95b21253936244f227763f63081e5aa8051cf61a4c08962e42d32c41a9b2068b",
+      "size": 8396,
+      "normalized_sha256": "95b21253936244f227763f63081e5aa8051cf61a4c08962e42d32c41a9b2068b"
+    },
+    "push-core/build.gradle.kts": {
+      "role": "index",
+      "sha256": "9a8fc4b0e8d41b0007f40b5df0907fa464ae4beef0a9925aaf77923e8795591e",
+      "size": 1455,
+      "normalized_sha256": "9a8fc4b0e8d41b0007f40b5df0907fa464ae4beef0a9925aaf77923e8795591e"
+    },
+    "push-core/src/androidMain/AndroidManifest.xml": {
+      "role": "index",
+      "sha256": "59e2a4451a8644c90a5f4836dcbb7cf90c19e36d150ffb6b99bb0b36028428e6",
+      "size": 1039,
+      "normalized_sha256": "59e2a4451a8644c90a5f4836dcbb7cf90c19e36d150ffb6b99bb0b36028428e6"
+    },
+    "push-core/src/androidMain/kotlin/io/github/gycrosskit/push/AndroidPush.kt": {
+      "role": "index",
+      "sha256": "eaac6e003e080542345255253a4030fe05c1b3e482d1b8a43cc3588540c9344a",
+      "size": 4600,
+      "normalized_sha256": "eaac6e003e080542345255253a4030fe05c1b3e482d1b8a43cc3588540c9344a"
+    },
+    "push-core/src/androidMain/kotlin/io/github/gycrosskit/push/PushReceiver.kt": {
+      "role": "index",
+      "sha256": "35ffe941729e38c7ccc6ba591c4cc1af0ac87ba3f1b77955b8c654f76475d16f",
+      "size": 2623,
+      "normalized_sha256": "35ffe941729e38c7ccc6ba591c4cc1af0ac87ba3f1b77955b8c654f76475d16f"
+    },
+    "push-core/src/androidUnitTest/kotlin/io/github/gycrosskit/push/PushExtrasTest.kt": {
+      "role": "index",
+      "sha256": "dc2139c8c8c70d848a0a5f523843a4ffda4a379de49d8fa1eaa3d3c7bfac3000",
+      "size": 1021,
+      "normalized_sha256": "dc2139c8c8c70d848a0a5f523843a4ffda4a379de49d8fa1eaa3d3c7bfac3000"
+    },
+    "push-core/src/commonMain/kotlin/io/github/gycrosskit/push/Push.kt": {
+      "role": "index",
+      "sha256": "a3e9a2b958531282224302349fa93a15bf31a24a1a2afa38b148c3555d21a18d",
+      "size": 2390,
+      "normalized_sha256": "a3e9a2b958531282224302349fa93a15bf31a24a1a2afa38b148c3555d21a18d"
+    },
+    "push-core/src/commonMain/kotlin/io/github/gycrosskit/push/PushClient.kt": {
+      "role": "index",
+      "sha256": "3b1b27dbf413a289056ffc92851cbcad5043bc8bf9081eecef16fafcad6a25d8",
+      "size": 7857,
+      "normalized_sha256": "3b1b27dbf413a289056ffc92851cbcad5043bc8bf9081eecef16fafcad6a25d8"
+    },
+    "push-core/src/commonTest/kotlin/io/github/gycrosskit/push/PushClientTest.kt": {
+      "role": "index",
+      "sha256": "f5653fc9a33c23d76a3b80bdae319416dcbc3c3c4fabda960909d8a4e431b06a",
+      "size": 9643,
+      "normalized_sha256": "f5653fc9a33c23d76a3b80bdae319416dcbc3c3c4fabda960909d8a4e431b06a"
+    },
+    "release-pack.py": {
+      "role": "index",
+      "sha256": "d2f835f11315be3c5698c148e901b1f3699f9a7be0d88a0a3c3d56154f29db8b",
+      "size": 877,
+      "normalized_sha256": "d2f835f11315be3c5698c148e901b1f3699f9a7be0d88a0a3c3d56154f29db8b"
+    },
+    "scripts/build.sh": {
+      "role": "index",
+      "sha256": "489d4b2d52a285cba8bbbce4c2f47c9b825320b452b4e789153277c0e0754fe7",
+      "size": 2090,
+      "normalized_sha256": "489d4b2d52a285cba8bbbce4c2f47c9b825320b452b4e789153277c0e0754fe7"
+    },
+    "scripts/ci-repositories.gradle": {
+      "role": "index",
+      "sha256": "98a12d5fcc6edfa65e09d8c01a4ff2a92a709866d1648380bc021e0fe2a82d3a",
+      "size": 1925,
+      "normalized_sha256": "98a12d5fcc6edfa65e09d8c01a4ff2a92a709866d1648380bc021e0fe2a82d3a"
+    },
+    "scripts/package-maven.sh": {
+      "role": "index",
+      "sha256": "30616a000ec5385ee37aa1d109ffbc3d1cd55cef033ebe57846c35724a9aa9dd",
+      "size": 688,
+      "normalized_sha256": "30616a000ec5385ee37aa1d109ffbc3d1cd55cef033ebe57846c35724a9aa9dd"
+    },
+    "settings.gradle.kts": {
+      "role": "index",
+      "sha256": "2b13bd4532259f82f5eac7c129c17188e27a1bb5e5de0a1ed5e84f9c57e96c35",
+      "size": 1275,
+      "normalized_sha256": "2b13bd4532259f82f5eac7c129c17188e27a1bb5e5de0a1ed5e84f9c57e96c35"
+    },
+    "verification-consumer/build.gradle.kts": {
+      "role": "index",
+      "sha256": "cbf12f838cf96105517acaa0c8173b1e230d0b53b13c94e35c69b7d54f3c9415",
+      "size": 1836,
+      "normalized_sha256": "cbf12f838cf96105517acaa0c8173b1e230d0b53b13c94e35c69b7d54f3c9415"
+    },
+    "verification-consumer/gradle.properties": {
+      "role": "index",
+      "sha256": "cafa991d9718c86f98e97f8c55cc5c296145e0f192d107a5a63955fe56b0b1cd",
+      "size": 117,
+      "normalized_sha256": "cafa991d9718c86f98e97f8c55cc5c296145e0f192d107a5a63955fe56b0b1cd"
+    },
+    "verification-consumer/settings.gradle.kts": {
+      "role": "index",
+      "sha256": "367d498b7cc61accb4361b08f7b0c07221e94d028c61f0b0646df07d3ff5b63c",
+      "size": 1755,
+      "normalized_sha256": "367d498b7cc61accb4361b08f7b0c07221e94d028c61f0b0646df07d3ff5b63c"
+    },
+    "verification-consumer/src/androidMain/kotlin/AndroidConsume.kt": {
+      "role": "index",
+      "sha256": "ae2db4cb7dc1cae66bc37ff35ad819ea71390d095546fc76ce0907a62777f032",
+      "size": 399,
+      "normalized_sha256": "ae2db4cb7dc1cae66bc37ff35ad819ea71390d095546fc76ce0907a62777f032"
+    },
+    "verification-consumer/src/commonMain/kotlin/Consume.kt": {
+      "role": "index",
+      "sha256": "6cd80d5f4a0bf05d0f3aba69e012b0c7742190d35b51bc3f4eaf4f259b42347a",
+      "size": 993,
+      "normalized_sha256": "6cd80d5f4a0bf05d0f3aba69e012b0c7742190d35b51bc3f4eaf4f259b42347a"
+    },
+    "verification-ohos/AppScope/app.json5": {
+      "role": "index",
+      "sha256": "6dad1b7905118978aff3bf1b9f31b21e180b6fa114db5df90d371b79539857e9",
+      "size": 220,
+      "normalized_sha256": "6dad1b7905118978aff3bf1b9f31b21e180b6fa114db5df90d371b79539857e9"
+    },
+    "verification-ohos/build-profile.json5": {
+      "role": "index",
+      "sha256": "c6124a30b6c33c3779c6bce8d901ce7fc574410a94fe0ddc1f0dd93f917c451d",
+      "size": 333,
+      "normalized_sha256": "c6124a30b6c33c3779c6bce8d901ce7fc574410a94fe0ddc1f0dd93f917c451d"
+    },
+    "verification-ohos/consumer/Index.ets": {
+      "role": "index",
+      "sha256": "de3544e13fec1de3351cc7168f9fb353dd07ed6b779d00aa09e5346eb7dd889d",
+      "size": 734,
+      "normalized_sha256": "de3544e13fec1de3351cc7168f9fb353dd07ed6b779d00aa09e5346eb7dd889d"
+    },
+    "verification-ohos/consumer/build-profile.json5": {
+      "role": "index",
+      "sha256": "3e0d7b0aab87ea90dd16bede7e0a093d3d781b475c52e6233012eddb078be63e",
+      "size": 93,
+      "normalized_sha256": "3e0d7b0aab87ea90dd16bede7e0a093d3d781b475c52e6233012eddb078be63e"
+    },
+    "verification-ohos/consumer/hvigorfile.ts": {
+      "role": "index",
+      "sha256": "8c004b8b98616fc371de71759be919b5f94a2c778da75e6501902b9af6d22d40",
+      "size": 103,
+      "normalized_sha256": "8c004b8b98616fc371de71759be919b5f94a2c778da75e6501902b9af6d22d40"
+    },
+    "verification-ohos/consumer/oh-package.json5": {
+      "role": "index",
+      "sha256": "54d1cf85d1839b417ef5efbf9f9d8595319bcb469e3c5173503970520003be39",
+      "size": 206,
+      "normalized_sha256": "54d1cf85d1839b417ef5efbf9f9d8595319bcb469e3c5173503970520003be39"
+    },
+    "verification-ohos/consumer/src/main/module.json5": {
+      "role": "index",
+      "sha256": "bebf3b411cb32666950ff30b0842445a5bf3273cda2e40871662946bdcf50140",
+      "size": 110,
+      "normalized_sha256": "bebf3b411cb32666950ff30b0842445a5bf3273cda2e40871662946bdcf50140"
+    },
+    "verification-ohos/hvigor/hvigor-config.json5": {
+      "role": "index",
+      "sha256": "01a4a20bc34adffe85e2328cc2314c1128e5f2da4d276dd3e08b2d75100b16c1",
+      "size": 108,
+      "normalized_sha256": "01a4a20bc34adffe85e2328cc2314c1128e5f2da4d276dd3e08b2d75100b16c1"
+    },
+    "verification-ohos/hvigorfile.ts": {
+      "role": "index",
+      "sha256": "284df6f71686f395e87b74419fbe0c34529a647809513fa7944cbcba01908854",
+      "size": 103,
+      "normalized_sha256": "284df6f71686f395e87b74419fbe0c34529a647809513fa7944cbcba01908854"
+    },
+    "verification-ohos/oh-package.json5": {
+      "role": "index",
+      "sha256": "42dbd0f0954745b44a39a3115e8bb94f8d2abf1cd5c14d0a8b96a72ec1174748",
+      "size": 106,
+      "normalized_sha256": "42dbd0f0954745b44a39a3115e8bb94f8d2abf1cd5c14d0a8b96a72ec1174748"
+    },
+    "verification-ohos/verify.sh": {
+      "role": "index",
+      "sha256": "3b2e15802c403f5aab911a3af5c3b75da586ca8ff745d23f0e8107bdeaa395da",
+      "size": 2302,
+      "normalized_sha256": "3b2e15802c403f5aab911a3af5c3b75da586ca8ff745d23f0e8107bdeaa395da"
+    },
+    "verification/ios/Podfile": {
+      "role": "index",
+      "sha256": "3f19eca2e292aea800bac5564ffbf8baf9d8ee70775c65533fb2333b77e831b8",
+      "size": 1316,
+      "normalized_sha256": "3f19eca2e292aea800bac5564ffbf8baf9d8ee70775c65533fb2333b77e831b8"
+    },
+    "verification/ios/main.swift": {
+      "role": "index",
+      "sha256": "2f04e87b0cc19c38c2ddb11dc0c88cab3347b38d62d56745f19a1ac711df3fbe",
+      "size": 1056,
+      "normalized_sha256": "2f04e87b0cc19c38c2ddb11dc0c88cab3347b38d62d56745f19a1ac711df3fbe"
+    },
+    "verification/verify-ios.sh": {
+      "role": "index",
+      "sha256": "2cd835d3bc673a25d3081ae307bd54b00cf135df51682a203a228714d33b5d6e",
+      "size": 1177,
+      "normalized_sha256": "2cd835d3bc673a25d3081ae307bd54b00cf135df51682a203a228714d33b5d6e"
+    }
+  },
+  "managed_scope": {
+    "version": "managed-scope-baseline/v1",
+    "policy_identity": "8d28b84e19128a94f32639591473fb957e1442a990d09030895878dc6bab66ca",
+    "observe_change_policy": "review_required",
+    "budget_policy_identity": "15e9b37a6c57e9bf03c9df3d0d049eb5b9a7f5540f9d34960408114e2538a32d",
+    "budget_policy": {
+      "version": "cognition-budget-policy/v1",
+      "mode": "enforce",
+      "whole_index": {
+        "target_tokens": 200000,
+        "warning_tokens": 300000,
+        "max_tokens": 400000
+      },
+      "r": [
+        {
+          "min_c": 1,
+          "max_c": 4,
+          "target_tokens": 25,
+          "max_tokens": 50
+        },
+        {
+          "min_c": 5,
+          "max_c": 7,
+          "target_tokens": 45,
+          "max_tokens": 90
+        },
+        {
+          "min_c": 8,
+          "max_c": 8,
+          "target_tokens": 70,
+          "max_tokens": 140
+        },
+        {
+          "min_c": 9,
+          "max_c": 9,
+          "target_tokens": 90,
+          "max_tokens": 180
+        }
+      ],
+      "s": [
+        {
+          "min_c": 1,
+          "max_c": 4,
+          "target_tokens": 20,
+          "max_tokens": 40
+        },
+        {
+          "min_c": 5,
+          "max_c": 7,
+          "target_tokens": 40,
+          "max_tokens": 80
+        },
+        {
+          "min_c": 8,
+          "max_c": 8,
+          "target_tokens": 70,
+          "max_tokens": 140
+        },
+        {
+          "min_c": 9,
+          "max_c": 9,
+          "target_tokens": 100,
+          "max_tokens": 200
+        }
+      ]
+    },
+    "apply_authorization_mode": "auto"
+  }
+}
