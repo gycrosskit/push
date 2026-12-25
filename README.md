@@ -1,12 +1,18 @@
 # GY CrossKit Push
 
-开发版 0.1.0，尚未发布。面向需要接收推送的 Android、iOS 和鸿蒙宿主。
+面向需要接收推送的 Android、iOS 和鸿蒙宿主。
 
 - `push-core` 提供 KMP 注册状态、在线信号、通知点击暂存与确认。共同 API 位于 `io.github.gycrosskit.push`。
-- 原生层接入极光。Android 随 core 提供，iOS 使用本地 Pod，鸿蒙使用独立 HAR 模块。安装和回调由进程级原生入口负责。
+- 原生层接入极光。Android 随 core 提供，iOS 使用 Git Pod，鸿蒙使用独立 HAR 模块。安装和回调由进程级原生入口负责。
 - 无 UI、Kuikly 或 InAppMessage 依赖。宿主决定权限申请、账号关联、内容校验、页面跳转和弹窗展示。
 
 参见[功能与平台差异](docs/功能与平台差异.md)、[Android](docs/Android.md)、[iOS](docs/iOS.md)、[鸿蒙](docs/鸿蒙.md)。
+
+## 配套版本
+
+- Maven 使用 `com.github.gycrosskit.push:push-core:0.1.1`。Android 和 JVM 输出 Java 11 字节码。Maven `0.1.0` 未通过发布检查，请勿使用。
+- iOS 使用 `pod 'GycPushNative', :git => 'https://github.com/gycrosskit/push.git', :tag => 'native-0.1.0'`。
+- 鸿蒙在受信私仓执行 `ohpm install @gycrosskit/push-native@0.1.0`。
 
 ## 最小接入
 
@@ -71,7 +77,7 @@ fun connectAfterConsent(
 使用 JDK 21，配置 Android SDK 36、Xcode、CocoaPods 和 HarmonyOS 命令行工具。CI 分平台调用 `bash scripts/build.sh compile --platform android`，iOS 和鸿蒙将平台参数分别换为 `ios`、`harmony`。本地验证在干净检出中执行下列命令，候选只写入本地构建目录。
 
 ```bash
-export VERSION=0.1.0
+export VERSION=0.1.1
 bash scripts/build.sh package --platform maven
 bash gradlew :push-core:jvmTest :push-core:testDebugUnitTest
 bash gradlew -p verification-consumer -PlocalArtifacts=true -PpushVersion="$VERSION" compileDebugKotlinAndroid compileKotlinIosArm64 compileKotlinIosX64 linkDebugFrameworkIosSimulatorArm64 compileKotlinOhosArm64

@@ -4,11 +4,11 @@
 .gitattributes[FC4T]: F:统一文本检出使用 LF 保持 AOCI 字节基线稳定 | R:- | A:- | S:-
 .gitignore[FC5T]: F:排除构建缓存、本机 MCP 配置及临时 CI 工具 | R:- | A:- | S:-
 AGENTS.md[SG7S]: F:约束推送组件中文只读评审及 AOCI 维护流程 | R:- | A:- | S:核对同意门控、会话隔离及点击确认，区分编译与真机验收
-CHANGELOG.md[SV4T]: F:记录初版三端推送、点击可靠性与隐私调整 | R:code:README.md | A:- | S:-
+CHANGELOG.md[SV4T]: F:记录初版推送能力和 Maven 0.1.1 的 JVM 字节码修复 | R:code:README.md | A:- | S:Maven 0.1.0 未上传，原生 Pod 和 HAR 保留 0.1.0。
 GycPushNative.podspec[FV8T]: F:声明 iOS 静态 Pod、公开桥头和固定极光依赖 | R:code:ios/Sources/GYCPushBridge.h,code:ios/Sources/GYCPushBridge.m | A:GycPushNative | S:标签随 native 版本，JCore 5.6.0 不能与固定旧版的认证组件共装，解析头为私有
 LICENSE[SG5M]: F:规定 Apache 2.0 授权、再分发和责任边界 | R:- | A:- | S:-
-README.md[SM8T]: F:说明三端推送装配、主线程订阅、原文诊断及宿主责任 | R:code:docs/功能与平台差异.md,code:push-core/src/commonMain/kotlin/io/github/gycrosskit/push/PushClient.kt | A:connectAfterConsent | S:启动前同步订阅在线信号，宿主保存或拒收后确认点击。仅同意后安装日志，正文及链接可能含个人信息，宿主控制访问与留存
-build.gradle.kts[FV7T]: F:集中声明 KMP 插件、组件发布坐标和 POM 许可 | R:code:gradle/libs.versions.toml,code:push-core/build.gradle.kts | A:GROUP,VERSION | S:环境变量覆盖默认组名及版本
+README.md[SM8T]: F:说明推送配套版本、主线程订阅、原文日志和三端独立消费 | R:code:docs/功能与平台差异.md,code:push-core/src/commonMain/kotlin/io/github/gycrosskit/push/PushClient.kt | A:connectAfterConsent | S:Maven 使用 0.1.1，Git Pod 和 HAR 使用 0.1.0。启动前同步订阅在线信号，宿主保存或拒收后确认点击。同意后方可安装日志，正文及链接可能含个人信息。
+build.gradle.kts[FV7T]: F:集中声明 KMP 插件、Maven 0.1.1 坐标和 POM 许可 | R:code:gradle/libs.versions.toml,code:push-core/build.gradle.kts | A:GROUP,VERSION | S:组名和版本可由环境变量覆盖。
 gradle.properties[FC4T]: F:配置 Gradle 堆、UTF-8、AndroidX 及 Native 目标忽略策略 | R:code:build.gradle.kts | A:- | S:-
 gradlew[RV5S]: F:定位 Java 和包装器并转发 Unix 构建参数 | R:code:gradle/wrapper/gradle-wrapper.properties | A:GradleWrapperMain | S:-
 gradlew.bat[RV4T]: F:通过 Windows 批处理启动 Gradle Wrapper 并传递退出码 | R:code:gradlew | A:GradleWrapperMain | S:-
@@ -21,7 +21,7 @@ settings.gradle.kts[FV6T]: F:注册推送核心项目及统一插件与依赖仓
 ===/Users/guoyang/gycrosskit/push/docs/===
 Android.md[SM7T]: F:说明 Android 清单、极光共存、通知点击及压缩排查 | R:code:push-core/src/androidMain/AndroidManifest.xml,code:push-core/src/androidMain/kotlin/io/github/gycrosskit/push/AndroidPush.kt | A:AndroidPush.install,AndroidPush.captureClick | S:宿主显式移除共享 InitProvider 并核对各变体。点击回调和目标 Activity 二选一，正文只供诊断，不关闭字节码校验
 iOS.md[SM7T]: F:演示 Swift 接入共享推送桥、APNs 和 Scene 并分开转交正文与扩展 | R:code:ios/Sources/GYCPushBridge.h,code:GycPushNative.podspec | A:PushOwner | S:宿主保留系统代理，Scene 与代理使用同一客户端去重，正文不参与导航
-功能与平台差异.md[SM7T]: F:界定三端推送状态、可选原文日志、点击缓存与分层验证范围 | R:code:docs/Android.md,code:docs/iOS.md,code:docs/鸿蒙.md | A:- | S:注册标识可能来自缓存，不能证明在线或送达。权限与隐私同意独立验收
+功能与平台差异.md[SM7T]: F:说明三端推送状态、点击缓存、可选原文日志和验证范围 | R:code:README.md,code:docs/Android.md,code:docs/iOS.md,code:docs/鸿蒙.md | A:- | S:配套版本以 README 为准。0.1.0 初次评审证据有独立范围。缓存注册标识不能证明在线或送达，系统授权和隐私同意分别验收。
 鸿蒙.md[SM7T]: F:说明 HAR 安装、Want 消费、授权和正文及扩展跨语言转接 | R:code:ohos/push-native/src/main/ets/GycPush.ets | A:PushCallbacks | S:只消费点击解析返回值，使用入口毫秒时间，按启动代次隔离回调，停止时保留应用共享 Token
 
 ===/Users/guoyang/gycrosskit/push/gradle/===
@@ -69,7 +69,7 @@ module.json5[FV5T]: F:声明 PushNative 为支持默认设备及平板的 HAR �
 push.test.cjs[TM7M]: F:转译 ArkTS 源码回归冷启动队列、授权、停止重入及正文与扩展分离 | R:code:ohos/push-native/src/main/ets/GycPush.ets | A:node --test | S:系统和厂商边界用替身，不能证明真实下发或 HAR 可消费
 
 ===/Users/guoyang/gycrosskit/push/push-core/===
-build.gradle.kts[FV8T]: F:配置多平台核心目标、测试依赖和 staging 发布 | R:code:gradle/libs.versions.toml,code:build.gradle.kts | A:push-core | S:Android 只发布 release，排除 JPush 带入的 JCore 后严格固定 5.6.0
+build.gradle.kts[FV8T]: F:配置推送多平台目标、测试依赖和 staging 发布 | R:code:gradle/libs.versions.toml,code:build.gradle.kts | A:push-core | S:Android 和 JVM 均固定输出 Java 11 字节码，不随构建 JDK 变化。Android 只发布 release，排除 JPush 带入的 JCore 后严格锁定 5.6.0。
 
 ===/Users/guoyang/gycrosskit/push/push-core/src/androidMain/===
 AndroidManifest.xml[FS8T]: F:配置非导出的推送服务与宿主进程广播接收器 | R:code:push-core/src/androidMain/kotlin/io/github/gycrosskit/push/PushReceiver.kt | A:PushService,PushReceiver | S:移除自动初始化 Provider，认证和推送均需在同意后显式初始化
@@ -94,7 +94,7 @@ ci-repositories.gradle[OV6T]: F:为 CI 配置编译缓存、域名预解析和�
 package-maven.sh[OV8T]: F:发布 staging 变体、规范化元数据并生成归档摘要 | R:code:release-pack.py,code:jitpack-metadata.py | A:VERSION | S:拒绝重用已有产物目录及归档，防止混入历史候选
 
 ===/Users/guoyang/gycrosskit/push/verification-consumer/===
-build.gradle.kts[TV8T]: F:按候选版本编译跨端调用并导出静态模拟器框架 | R:code:verification-consumer/settings.gradle.kts,code:verification/verify-ios.sh | A:pushVersion,verifyPushRuntime,PushConsumer | S:Android 编译前验证运行时图中推送、认证与 JCore 各有唯一预期版本
+build.gradle.kts[TV8T]: F:独立消费默认 0.1.1 的推送模块并导出静态模拟器框架 | R:code:verification-consumer/settings.gradle.kts,code:verification/verify-ios.sh | A:pushVersion,verifyPushRuntime,PushConsumer | S:Android 调试编译前核对运行时图中推送、认证和 JCore 均为唯一预期版本。
 gradle.properties[FC4T]: F:设置独立消费工程的 JVM 内存、编码和 AndroidX | R:code:verification-consumer/build.gradle.kts | A:- | S:-
 settings.gradle.kts[FV7T]: F:限制独立工程的 Push 依赖来自指定 Maven 仓库 | R:code:verification-consumer/build.gradle.kts | A:localArtifacts,pushMavenRepo | S:本地候选缺失时不得回退远端同版本
 
