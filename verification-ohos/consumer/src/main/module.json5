@@ -1,0 +1,7 @@
+{
+  "module": {
+    "name": "PushConsumer",
+    "type": "har",
+    "deviceTypes": ["default", "tablet"]
+  }
+}

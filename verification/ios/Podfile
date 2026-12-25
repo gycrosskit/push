@@ -1,0 +1,30 @@
+platform :ios, '15.0'
+use_frameworks! :linkage => :static
+
+# 在构建目录生成独立宿主，避免将机器路径或 Xcode 生成文件纳入源码。
+project_file = 'PushProbe.xcodeproj'
+probe = Xcodeproj::Project.new(project_file)
+app = probe.new_target(:application, 'PushProbe', :ios, '15.0')
+app.add_file_references([probe.main_group.new_file('main.swift')])
+app.build_configurations.each do |config|
+  settings = config.build_settings
+  settings['PRODUCT_BUNDLE_IDENTIFIER'] = 'io.github.gycrosskit.push.consumer'
+  settings['GENERATE_INFOPLIST_FILE'] = 'YES'
+  settings['SWIFT_VERSION'] = '5.0'
+  settings['ENABLE_DEBUG_DYLIB'] = 'NO'
+  if ENV['PUSH_FRAMEWORK_DIR']
+    settings['SWIFT_ACTIVE_COMPILATION_CONDITIONS'] = '$(inherited) PUSH_KMP'
+    settings['FRAMEWORK_SEARCH_PATHS'] = ['$(inherited)', ENV.fetch('PUSH_FRAMEWORK_DIR')]
+    settings['OTHER_LDFLAGS'] = ['$(inherited)', '-framework', 'PushConsumer']
+  end
+end
+probe.save
+probe.recreate_user_schemes
+Xcodeproj::XCScheme.share_scheme(project_file, 'PushProbe')
+
+target 'PushProbe' do
+  pod 'GycPushNative', :path => ENV.fetch('PUSH_SOURCE')
+  pod 'JPush', :path => ENV.fetch('GYC_JPUSH_POD_DIR') if ENV['GYC_JPUSH_POD_DIR']
+  pod 'JCore', :path => ENV.fetch('GYC_JCORE_POD_DIR') if ENV['GYC_JCORE_POD_DIR']
+  pod 'JVerification', '3.4.7'
+end

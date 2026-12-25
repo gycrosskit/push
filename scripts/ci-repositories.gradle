@@ -1,0 +1,35 @@
+// 源码 CI 复用编译结果，但行为测试必须重新执行，不能用缓存 XML 代替本轮验证。
+if (System.getenv('GYC_CI_BUILD_CACHE') == 'true') {
+    gradle.startParameter.buildCacheEnabled = true
+    gradle.beforeProject { project ->
+        project.tasks.withType(org.gradle.api.tasks.testing.AbstractTestTask).configureEach {
+            outputs.upToDateWhen { false }
+            outputs.doNotCacheIf('CI must execute behavior tests') { true }
+        }
+    }
+}
+
+// 依赖缓存可能让首次 DNS 推迟到测试阶段；只在下载前有限重试域名解析，不重跑测试。
+def ciDnsHost = 'maven.eazytec-cloud.com'
+println "CI DNS cache: positive=${java.security.Security.getProperty('networkaddress.cache.ttl')}, negative=${java.security.Security.getProperty('networkaddress.cache.negative.ttl')}"
+for (int attempt = 1; attempt <= 3; attempt++) {
+    try {
+        def addresses = java.net.InetAddress.getAllByName(ciDnsHost)
+        println "CI DNS resolved ${ciDnsHost}: ${addresses.length} addresses (attempt ${attempt})"
+        break
+    } catch (java.net.UnknownHostException failure) {
+        println "CI DNS lookup failed for ${ciDnsHost} (attempt ${attempt}/3): ${failure.message}"
+        // 预解析失败不能阻断已有缓存；真实依赖解析仍由 Gradle 决定成败。
+        if (attempt == 3) break
+        Thread.sleep(1000)
+    }
+}
+
+gradle.settingsEvaluated { settings ->
+    [settings.pluginManagement.repositories, settings.dependencyResolutionManagement.repositories].each { repositories ->
+        // Eazytec 仅解析定制 Kotlin；其余依赖沿用 settings 中声明的镜像和官方仓库。
+        repositories.withType(org.gradle.api.artifacts.repositories.MavenArtifactRepository).matching { it.url.host == 'maven.eazytec-cloud.com' }.all {
+            content { includeVersionByRegex('.*', '.*', '.*-(1\\.0\\.0|1\\.1\\.0-04)') }
+        }
+    }
+}
