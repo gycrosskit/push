@@ -3,7 +3,7 @@ plugins {
     id("com.android.library") version "8.10.1"
 }
 
-val pushVersion = providers.gradleProperty("pushVersion").orElse("0.1.0").get()
+val pushVersion = providers.gradleProperty("pushVersion").orElse("0.1.1").get()
 val pushArtifact = "com.github.gycrosskit.push:push-core:$pushVersion"
 
 kotlin {
