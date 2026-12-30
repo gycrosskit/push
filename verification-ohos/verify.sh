@@ -33,6 +33,10 @@ with tarfile.open(har) as archive:
     manifest = json.loads(read('oh-package.json5'))
     if manifest['name'] != name or manifest['version'] != package['version']:
         sys.exit('Push HAR package identity mismatch')
+    if manifest['compatibleSdkVersion'] != 14:
+        sys.exit('Push HAR must support HarmonyOS API 14')
+    if json.loads(read('src/main/module.json'))['app']['versionName'] != manifest['version']:
+        sys.exit('Push HAR app and package versions must match')
     for path in ('Index.ets', 'src/main/ets/GycPush.ets'):
         if read(path) != (installed / path).read_bytes():
             sys.exit('Push HAR installation mismatch: ' + path)
