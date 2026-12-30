@@ -1,7 +1,7 @@
 {
   "version": 1,
   "created_at": "2026-12-24T03:23:55Z",
-  "updated_at": "2026-12-25T03:03:30Z",
+  "updated_at": "2026-12-30T08:48:49Z",
   "files": {
     ".gitattributes": {
       "role": "index",
@@ -23,9 +23,9 @@
     },
     "CHANGELOG.md": {
       "role": "index",
-      "sha256": "f2ff272a747c45d91ea4efae5011e7602d0ef076e23d5ea948c9b8a3683f0cf4",
-      "size": 654,
-      "normalized_sha256": "f2ff272a747c45d91ea4efae5011e7602d0ef076e23d5ea948c9b8a3683f0cf4"
+      "sha256": "13f69f660a8a8d1087335663edf9ea0b00fff5a4cd6df0b3954852f2fcfcc68c",
+      "size": 790,
+      "normalized_sha256": "13f69f660a8a8d1087335663edf9ea0b00fff5a4cd6df0b3954852f2fcfcc68c"
     },
     "GycPushNative.podspec": {
       "role": "index",
@@ -41,15 +41,15 @@
     },
     "README.md": {
       "role": "index",
-      "sha256": "bb44df757abca13f3ae0c9c3947f66e14fb43eca61f6ad37e2da4082a7369b0b",
+      "sha256": "31d4e4c887fde8e957533c7e22f3c2e531e015a81ed5bd4a138fc3d7c9572edd",
       "size": 5921,
-      "normalized_sha256": "bb44df757abca13f3ae0c9c3947f66e14fb43eca61f6ad37e2da4082a7369b0b"
+      "normalized_sha256": "31d4e4c887fde8e957533c7e22f3c2e531e015a81ed5bd4a138fc3d7c9572edd"
     },
     "aoci.code.txt": {
       "role": "index",
-      "sha256": "c04080225ed02e0aba5ed563ada7e9b3ccb8dedd2a6f9e80bb370b2dc25c5c1a",
-      "size": 18080,
-      "normalized_sha256": "c04080225ed02e0aba5ed563ada7e9b3ccb8dedd2a6f9e80bb370b2dc25c5c1a"
+      "sha256": "718f0c04fff6e5e785c2bb8686e1091b86f8cb418f024887d44bc4d7eaa2a7ca",
+      "size": 17963,
+      "normalized_sha256": "718f0c04fff6e5e785c2bb8686e1091b86f8cb418f024887d44bc4d7eaa2a7ca"
     },
     "aoci.meta.txt": {
       "role": "index",
@@ -83,15 +83,15 @@
     },
     "docs/功能与平台差异.md": {
       "role": "index",
-      "sha256": "1f95e6b2191a98aacb822edd8332f91281402221039b445dbe3904b20fca6f6d",
-      "size": 8390,
-      "normalized_sha256": "1f95e6b2191a98aacb822edd8332f91281402221039b445dbe3904b20fca6f6d"
+      "sha256": "3b6cb49fe32b7374cbcac3e2b1344f980a0f9c38ea86ff3582d12a6640d9ce85",
+      "size": 8411,
+      "normalized_sha256": "3b6cb49fe32b7374cbcac3e2b1344f980a0f9c38ea86ff3582d12a6640d9ce85"
     },
     "docs/鸿蒙.md": {
       "role": "index",
-      "sha256": "e4be502a9372e366c8b7d55b13ffbd680abf6e36a6a27c94370f1f39148fc3be",
-      "size": 5134,
-      "normalized_sha256": "e4be502a9372e366c8b7d55b13ffbd680abf6e36a6a27c94370f1f39148fc3be"
+      "sha256": "8dbfcf2f00e2a8ebc57804b1c9c262c502192497a5cf20597737e1bf6e47d152",
+      "size": 5155,
+      "normalized_sha256": "8dbfcf2f00e2a8ebc57804b1c9c262c502192497a5cf20597737e1bf6e47d152"
     },
     "gradle.properties": {
       "role": "index",
@@ -178,15 +178,15 @@
     },
     "ohos/AppScope/app.json5": {
       "role": "index",
-      "sha256": "a2eb9f3caf054e80b4f697e0fedeaa570c7388af5f2a35d1bc24eebe43d85fa2",
+      "sha256": "21076adbba15b6cdcd1000a08e0993ff3feb04d6c528811e53c89daee31f8e0c",
       "size": 211,
-      "normalized_sha256": "a2eb9f3caf054e80b4f697e0fedeaa570c7388af5f2a35d1bc24eebe43d85fa2"
+      "normalized_sha256": "21076adbba15b6cdcd1000a08e0993ff3feb04d6c528811e53c89daee31f8e0c"
     },
     "ohos/build-profile.json5": {
       "role": "index",
-      "sha256": "ecb0b2f872c0a10224dfe8d75ed9b95ab9ed284539e66c99c84162935ee11752",
+      "sha256": "58c8b77f272c4175e83e90105b947a190fb33d1be8019edf80ba2988629fdb92",
       "size": 334,
-      "normalized_sha256": "ecb0b2f872c0a10224dfe8d75ed9b95ab9ed284539e66c99c84162935ee11752"
+      "normalized_sha256": "58c8b77f272c4175e83e90105b947a190fb33d1be8019edf80ba2988629fdb92"
     },
     "ohos/hvigor/hvigor-config.json5": {
       "role": "index",
@@ -208,9 +208,9 @@
     },
     "ohos/push-native/CHANGELOG.md": {
       "role": "index",
-      "sha256": "630290d1de8ff657e8cfd17a109e2a62b45c091b7560665c8c9ad5d5dc5118e8",
-      "size": 189,
-      "normalized_sha256": "630290d1de8ff657e8cfd17a109e2a62b45c091b7560665c8c9ad5d5dc5118e8"
+      "sha256": "a21565e7866f4a12ca59b34b8f07f8fd4bd0f6eff6fdbde3375e741a483c5755",
+      "size": 279,
+      "normalized_sha256": "a21565e7866f4a12ca59b34b8f07f8fd4bd0f6eff6fdbde3375e741a483c5755"
     },
     "ohos/push-native/Index.ets": {
       "role": "index",
@@ -226,9 +226,9 @@
     },
     "ohos/push-native/README.md": {
       "role": "index",
-      "sha256": "ce0fe3582d09610a26add83a4aa98f5d5ba1d2ea7a280d8f4be8d3c36359c8e7",
+      "sha256": "b814cbcb0c35c830ab0da33bd1ce12a20eff91f0cca1fca93795b15a64308b9c",
       "size": 718,
-      "normalized_sha256": "ce0fe3582d09610a26add83a4aa98f5d5ba1d2ea7a280d8f4be8d3c36359c8e7"
+      "normalized_sha256": "b814cbcb0c35c830ab0da33bd1ce12a20eff91f0cca1fca93795b15a64308b9c"
     },
     "ohos/push-native/build-profile.json5": {
       "role": "index",
@@ -244,9 +244,9 @@
     },
     "ohos/push-native/oh-package.json5": {
       "role": "index",
-      "sha256": "9648fd80d4e69bbf55c381feae7cc2a5dfd988d21923e54d7c4e82c0bd3d1979",
+      "sha256": "30af5eb3ec8d35b19e099cd6929796b4c0c6bb0458c1c7100b7623612db342c7",
       "size": 416,
-      "normalized_sha256": "9648fd80d4e69bbf55c381feae7cc2a5dfd988d21923e54d7c4e82c0bd3d1979"
+      "normalized_sha256": "30af5eb3ec8d35b19e099cd6929796b4c0c6bb0458c1c7100b7623612db342c7"
     },
     "ohos/push-native/src/main/ets/GycPush.ets": {
       "role": "index",
@@ -382,9 +382,9 @@
     },
     "verification-ohos/build-profile.json5": {
       "role": "index",
-      "sha256": "c6124a30b6c33c3779c6bce8d901ce7fc574410a94fe0ddc1f0dd93f917c451d",
+      "sha256": "f410f3896c5a66005b57b2339372c04ccbf2e00fcc0b81c9e12a5fc17d74babb",
       "size": 333,
-      "normalized_sha256": "c6124a30b6c33c3779c6bce8d901ce7fc574410a94fe0ddc1f0dd93f917c451d"
+      "normalized_sha256": "f410f3896c5a66005b57b2339372c04ccbf2e00fcc0b81c9e12a5fc17d74babb"
     },
     "verification-ohos/consumer/Index.ets": {
       "role": "index",
@@ -436,9 +436,9 @@
     },
     "verification-ohos/verify.sh": {
       "role": "index",
-      "sha256": "3b2e15802c403f5aab911a3af5c3b75da586ca8ff745d23f0e8107bdeaa395da",
-      "size": 2302,
-      "normalized_sha256": "3b2e15802c403f5aab911a3af5c3b75da586ca8ff745d23f0e8107bdeaa395da"
+      "sha256": "6e57ce24dede7dc05c4aa61ac86347a35f2a9ed3c2136c5aff6adfba68ef33d7",
+      "size": 2567,
+      "normalized_sha256": "6e57ce24dede7dc05c4aa61ac86347a35f2a9ed3c2136c5aff6adfba68ef33d7"
     },
     "verification/ios/Podfile": {
       "role": "index",
