@@ -1,6 +1,6 @@
 {
   "name": "@gycrosskit/push-native",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "GY CrossKit 鸿蒙推送原生接入，转交注册状态、在线信号与通知点击",
   "main": "Index.ets",
   "author": {

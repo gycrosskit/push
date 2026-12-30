@@ -12,7 +12,7 @@
 
 - Maven 使用 `com.github.gycrosskit.push:push-core:0.1.1`。Android 和 JVM 输出 Java 11 字节码。Maven `0.1.0` 未通过发布检查，请勿使用。
 - iOS 使用 `pod 'GycPushNative', :git => 'https://github.com/gycrosskit/push.git', :tag => 'native-0.1.0'`。
-- 鸿蒙在受信私仓执行 `ohpm install @gycrosskit/push-native@0.1.0`。
+- 鸿蒙在受信私仓执行 `ohpm install @gycrosskit/push-native@0.1.1`。
 
 ## 最小接入
 
